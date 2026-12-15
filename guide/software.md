@@ -22,6 +22,20 @@ For a quick rehearsal without a headset, open **Floating canvas**. Move a Vive t
 
 Import a building model in OBJ format and choose the face to paint. Place the artwork and check the projected wand with a mouse or Vive tracker. Three matching wall points register the tracker frame. A known offset locates the nozzle relative to the tracker. Check the center and each corner before trusting the overlay.
 
+## Tracking checks
+
+We used one Gen 2 Lighthouse base station and one Vive tracker. The native reader on a Mac with an Apple M1 Max recorded how often position and orientation updates arrived. In both moving trials, 95% of the gaps between updates were 10 ms or shorter. The time from hand movement to a visible mark still needs a separate test.
+
+| Trial | Duration | Updates | Mean rate | p95 gap | Longest gap |
+|---|---:|---:|---:|---:|---:|
+| Moving 1 | 53.84 s | 11,371 | 211.2 Hz | 10.0 ms | 19.9 ms |
+| Moving 2 | 42.60 s | 9,043 | 212.2 Hz | 9.9 ms | 25.9 ms |
+| At rest | 16.07 s | 3,474 | 216.1 Hz | 9.9 ms | 17.6 ms |
+
+At rest, 95% of positions fell within 0.49 mm of the median position. The largest deviation was 3.46 mm. We had no independent reference for the moving trials, so accuracy in motion remains unknown. A repeatable test would slide the tracker along a straight guide between two stops a known distance apart, then return it to the start. Repeating at several speeds would reveal distance errors, sideways drift and how closely each return matches the starting point.
+
+## Mac Assist
+
 For **Mac Assist**, start sharing in Wand Studio and select the paired Mac from the headset. The Mac receives a raster stencil and settings, then processes virtual tip motion or sweep steps. It returns paint changes and updated simulation state. Hand tracking and rendering stay on Vision Pro.
 
 | Indicator | What it tells you |

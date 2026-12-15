@@ -1,12 +1,12 @@
 # Wand Studio
 
-**Wave a wand. Paint a mural.** Imagine sweeping an arm across a blank wall and watching a picture appear. You choose the artwork and move the wand. The software decides where to add color.
+**Two inches. A 100-foot wall.** How do you take a sketch up the side of a building when your spray head makes a round mark at most two inches wide? We’re testing the pieces of a tracked, single-color mural printer.
 
-**[Explore Wand Studio](https://nathanabrewer.github.io/wand-studio/)** · [Try the wand](https://nathanabrewer.github.io/wand-studio/#try) · [Watch the simulator](https://nathanabrewer.github.io/wand-studio/#comparison)
+**[Explore Wand Studio](https://nathanabrewer.github.io/wand-studio/)** · [Compare pass widths](https://nathanabrewer.github.io/wand-studio/#coverage) · [Try the stencil](https://nathanabrewer.github.io/wand-studio/#try) · [Watch the simulator](https://nathanabrewer.github.io/wand-studio/#comparison)
 
-![Concept rendering of an artist painting a hummingbird mural with a wand](docs/assets/mural.webp)
+![Registering three points on a wall with a tracked wand and a single Lighthouse](docs/assets/wall-registration.svg)
 
-*Concept rendering.* The Mac and Vision Pro simulators let us rehearse the same mural freehand, on four wheels or suspended from two strings. Physical paint tests are ahead.
+We have a working Mac and Vision Pro simulation and [single-station tracking results](guide/software.md#tracking-checks). The one-head bench design still needs paint tests. A building-scale mural is the ambition.
 
 ## Project notebook
 
