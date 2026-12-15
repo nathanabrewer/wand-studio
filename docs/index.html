@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wand Studio · A handheld mural printer concept</title>
-<meta name="description" content="Wave a wand across a wall and reveal a mural. Try the interactive concept, see three ways to paint and watch the Wand Studio simulation.">
+<title>Wand Studio · A tracked paint wand for muralists</title>
+<meta name="description" content="Compare single-pass widths for spray and UV inkjet, try a one-color stencil and see our HTC Vive tracking results.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Wand Studio · Wave a wand. Paint a mural.">
-<meta property="og:description" content="Try a spatial printing concept that guides paint as you move. See the working simulator and explore three ways to bring an image to a wall.">
+<meta property="og:title" content="Wand Studio · Two inches. A 100-foot wall.">
+<meta property="og:description" content="What does it take to scale up a mural? Compare real pattern widths, try a pass and explore the equipment.">
 <meta property="og:url" content="https://nathanabrewer.github.io/wand-studio/">
-<meta property="og:image" content="https://nathanabrewer.github.io/wand-studio/assets/mural.webp">
-<meta property="og:image:alt" content="Concept rendering of a muralist using a handheld wand to paint a colorful hummingbird.">
+<meta property="og:image" content="https://nathanabrewer.github.io/wand-studio/assets/compare-final.jpg">
+<meta property="og:image:alt" content="A side-by-side comparison of four simulated sweeps.">
 <link rel="canonical" href="https://nathanabrewer.github.io/wand-studio/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/showcase.css">
-<script defer src="assets/showcase.js"></script>
+<link rel="stylesheet" href="assets/showcase.css?v=3">
+<script defer src="assets/showcase.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@
   <div class="wrap mast">
     <a class="brand" href="./"><img src="assets/mark.svg" width="40" height="40" alt="">Wand Studio</a>
     <nav aria-label="Main" id="menu">
-      <a href="#try">How it works</a><a href="#concepts">Ways to paint</a><a href="#comparison">Prototype</a>
+      <a href="#coverage">Coverage</a><a href="#try">Try a pass</a><a href="#tracking">Tracking</a><a href="#comparison" id="watch">Simulator</a>
     </nav>
     <a class="guide" href="field-guide.html">Field guide
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
@@ -35,74 +35,129 @@
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="opening">
-    <figure class="scene">
-      <img src="assets/mural.webp" width="1881" height="836" fetchpriority="high" alt="An artist holding a paint wand beneath the wing of a sweeping blue and orange hummingbird mural.">
-      <figcaption>Concept rendering</figcaption>
-    </figure>
-    <div class="wrap lead">
-      <h1 id="opening">Wave a wand. <br>Paint a mural.</h1>
-      <p>Imagine a handheld printer that knows where the paint belongs. Pick an image, sweep across the wall and watch your artwork take shape.</p>
-      <div class="actions">
-        <a class="primary" href="#try">
-          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 3 20 11l-7 2-2 7zM14 14l6 6"/></svg>
-          Try the wand
-        </a>
-        <a class="watch" href="#comparison" id="watch">
-          <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke-width="1"/></svg>
-          Watch demo
-        </a>
-      </div>
-    </div>
-  </section>
-  <section class="wrap feature" id="try" aria-labelledby="sweep-title">
-    <div class="story">
-      <h2 id="sweep-title">You move. <br>The wand finds <br>the edges.</h2>
-      <p>Place an image on a wall once. As your hand moves, the software checks where the tip is pointing and decides when to apply color.</p>
-      <p id="directions">Try sweeping across the sketch. Even a loose zigzag can follow the outline of a mountain.</p>
-    </div>
-    <figure class="demo">
-      <div class="sheet">
-        <img id="drawing" width="1360" height="894" src="assets/ridgeline.svg" alt="A mountain scene with pines, a setting sun and a lake.">
-        <canvas id="veil" width="1360" height="894" tabindex="0" role="img" aria-label="Interactive mural. Move the pointer, drag a finger or use the arrow keys to reveal color." aria-describedby="directions">Sweep over the landscape to reveal its colors.</canvas>
-        <span class="tip" aria-hidden="true"></span>
-      </div>
-      <figcaption>
-        <span>Interactive illustration</span>
-        <div class="tools">
-          <button id="reset"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/></svg>Reset</button>
-          <button id="reveal">Reveal all</button>
+    <div class="wrap split">
+      <div class="story">
+        <p class="kicker">A tracked paint wand for muralists</p>
+        <h1 id="opening">Two inches. <br>A 100-foot wall.</h1>
+        <p>Imagine a letter three stories tall. Our first spray head makes a round mark up to two inches wide. Could a tracked wand trace the edges and a wider fan fill the middle?</p>
+        <div class="actions">
+          <a class="primary" href="#try">Try a single pass <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a class="more" href="#rig">See the setup <span aria-hidden="true">↓</span></a>
         </div>
-      </figcaption>
-    </figure>
-  </section>
-  <section id="concepts" aria-labelledby="concepts-title">
-    <div class="wrap">
-      <h2 id="concepts-title">Three ways to paint</h2>
-      <div class="triptych">
-        <article>
-          <img loading="lazy" src="assets/hand-concept.svg" width="420" height="270" alt="A handheld wand makes a blue stroke.">
-          <h3>Freehand</h3>
-          <p>Follow the shape of a flower or fill in a letter. A tracker follows your wrist as you change direction and reach for the next detail.</p>
-        </article>
-        <article>
-          <img loading="lazy" src="assets/wheel-concept.svg" width="420" height="270" alt="A four-wheel carriage rolls a spray head over the wall.">
-          <h3>On wheels</h3>
-          <p>Roll along a flat surface. Four wheels could hold the tip at a steady distance, helping each pass lay down a stripe of consistent width.</p>
-        </article>
-        <article>
-          <img loading="lazy" src="assets/cable-concept.svg" width="420" height="270" alt="Two overhead reels move a suspended head across a larger wall.">
-          <h3>Two strings</h3>
-          <p>Let two overhead reels carry the print head. By changing the length of each line, the system could reach a tall wall in repeating sweeps.</p>
-        </article>
       </div>
+      <figure class="strips">
+        <figcaption>One pass <span>Width comparison</span></figcaption>
+        <div class="prints">
+          <a href="#coverage" data-head="round"><span>Paasche round <small>Bench design</small></span><canvas width="700" height="65" aria-hidden="true"></canvas><b>2″</b></a>
+          <a href="#coverage" data-head="uv"><span>Ricoh UV <small>Inkjet</small></span><canvas width="700" height="68" aria-hidden="true"></canvas><b>2.13″</b></a>
+          <a href="#coverage" data-head="fan"><span>Paasche fan <small>Alternative</small></span><canvas width="700" height="152" aria-hidden="true"></canvas><b>6″</b></a>
+          <a href="#coverage" data-head="airless"><span>Graco 515 <small>Airless</small></span><canvas width="700" height="248" aria-hidden="true"></canvas><b>10″</b></a>
+        </div>
+        <p>Published widths at the same scale. Spray examples use the widest listed pattern. Select a strip to count passes.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="wrap" id="coverage" aria-labelledby="count-title">
+    <div class="story">
+      <p class="kicker">The scale test</p>
+      <h2 id="count-title">How many trips across?</h2>
+      <p>For one solid color, sweep across the width of the wall, then move down a row. Each overlap cuts into the fresh area covered.</p>
+      <div class="dimensions">
+        <label>Wall width (ft)<input id="wall-w" type="number" value="10" min="1" max="500" step="any" inputmode="decimal"></label>
+        <label>Height (ft)<input id="wall-h" type="number" value="8" min="1" max="500" step="any" inputmode="decimal"></label>
+        <label>Overlap<select id="overlap"><option value="0">0%</option><option value=".1">10%</option><option value=".25">25%</option><option value=".5">50%</option></select></label>
+      </div>
+      <p id="count-note">Start at zero for the geometric minimum. Try 50% to see how overlapping passes change the count.</p>
+    </div>
+    <div class="numbers">
+      <table aria-label="Full-width rows and distance for a single layer">
+        <thead><tr><th>Pattern</th><th>Passes</th><th>Travel</th></tr></thead>
+        <tbody>
+          <tr id="round"><th><a href="https://paascheairbrush.com/products/a-auar-0">2″ round ↗</a></th><td>48</td><td>480 ft</td></tr>
+          <tr id="uv"><th><a href="https://www.ricoh.com/products/industrial-inkjet-printheads/ricoh-mh5420-mh5440">54.1 mm UV ↗</a></th><td>46</td><td>460 ft</td></tr>
+          <tr id="fan"><th><a href="https://paascheairbrush.com/products/a-auaf-0">6″ fan ↗</a></th><td>16</td><td>160 ft</td></tr>
+          <tr id="airless"><th><a href="https://www.graco.com/us/en/contractor/product/269515-contractor-flat-tip.html">10″ airless ↗</a></th><td>10</td><td>100 ft</td></tr>
+        </tbody>
+      </table>
+      <p id="result" role="status">One 10 ft pass of the Ricoh MH5420 spans 1.775 sq ft before overlap.</p>
+      <p class="fine">Width alone gives a lower bound. The same overlap applies to every row for comparison. Actual coats depend on flow, speed, edge fade and surface. Travel excludes turns, setup, refills and repeated coats.</p>
+      <a class="more" href="ideas.html#hand-guided-uv">Could a UV head work by hand? <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section id="try" class="dark" aria-labelledby="try-title">
+    <div class="wrap">
+      <p class="kicker">One color · Browser simulation</p>
+      <h2 id="try-title">Try to hold an edge.</h2>
+      <p id="directions">Hold and drag across the gray letters. Paint starts when the center hits a letter. The whole spot lands, even across the outline. A fast pulsed pass leaves gaps.</p>
+      <div class="station">
+        <div class="work">
+          <div class="toolbar">
+            <div role="group" aria-label="Spray mode"><button aria-pressed="true" id="continuous">Continuous</button><button aria-pressed="false" id="pulsed">Pulsed · 12 Hz</button></div>
+            <button id="reset">↺ Clear</button>
+          </div>
+          <canvas width="900" height="600" id="paper" tabindex="0" role="img" aria-label="Practice spraying the word ART on a 24 by 16 inch panel. Use the arrow keys to aim and hold Space to spray." aria-describedby="directions"></canvas>
+          <div class="panel-meta"><span>24 × 16 in practice panel</span><span id="status" role="status">Ready</span></div>
+        </div>
+        <aside aria-label="Wand settings and display">
+          <div class="change">
+            <label class="select-head">Pattern
+              <select id="profile">
+                <option value="1">1″ round</option><option value="2" selected>2″ round</option><option value="6">6″ vertical fan</option>
+              </select>
+            </label>
+            <p class="fine">The 6″ fan requires a different head. Both shapes use fixed widths and illustrative edge patterns.</p>
+          </div>
+          <div class="readout">
+            <div class="display"><canvas id="oled" width="128" height="128" role="img" aria-label="Simulated OLED with the aim point, pass coverage and paint outside the letters"></canvas></div>
+            <div>
+              <h3>On the grip</h3>
+              <p>A proposed <a href="https://www.adafruit.com/product/4741">1.5″ OLED</a> would show position, the unpainted areas in gray and the painted areas in white.</p>
+              <p id="totals">0% filled · 0% spill</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <p class="fine">Fill is the share of the target marked. Spill is the share of marked area outside it. This sketch omits tracking delay, paint thickness and drying. The physical display and spray response still need testing.</p>
+    </div>
+  </section>
+  <section id="rig" class="wrap split" aria-labelledby="rig-title">
+    <div class="story">
+      <p class="kicker">The bench design</p>
+      <h2 id="rig-title">One nozzle. <br>One color.</h2>
+      <p>Start with a small sample. Measure the width of a wet stripe and where it ends after the trigger releases. For a second color, clean the head, change the paint and line up the next layer.</p>
+      <a class="more" href="build.html">See the full parts list <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="paths">
+      <div><h3>Paint</h3><p>A 3 oz Paasche 27SC gravity cup feeds one A-AUAR-0 head. Its listed round pattern is ⅛–2 inches. The cup is for samples.</p></div>
+      <div><h3>Air</h3><p>A compressor and hose supply filtered air. One regulator controls the air that breaks paint into droplets. A second serves the trigger. We still need to verify the available airflow.</p></div>
+      <div><h3>Trigger</h3><p>The operator holds an enable control. The controller would switch a 24 V Festo pilot valve to open the head. The full delay includes air travel and mechanical motion.</p></div>
+    </div>
+  </section>
+  <section id="tracking" aria-labelledby="tracking-title">
+    <div class="wrap split">
+      <div class="story">
+        <p class="kicker">HTC Vive tracking</p>
+        <h2 id="tracking-title">Give the wall coordinates.</h2>
+        <p>With one base station and the tracker resting on a table, 95% of readings fell within 0.49 mm of the median. Locating the nozzle on the wall takes three steps.</p>
+        <ol class="steps">
+          <li><strong>Establish a sightline.</strong> A fixed Lighthouse base station must stay in view of the wand’s tracker. A USB receiver feeds the Mac. A shoulder can block that view.</li>
+          <li><strong>Find the tip.</strong> With paint and air disconnected, measure the tip’s position and direction relative to the tracker.</li>
+          <li><strong>Register three points.</strong> Touch the lower left, lower right and upper left marks. Check the center and all four corners before trusting the alignment.</li>
+        </ol>
+        <a class="more" href="software.html#tracking-checks">Read the tracker test results <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure>
+        <img src="assets/wall-registration.svg" width="800" height="530" loading="lazy" alt="A base station in view of a tracked wand. Marks A, B and C define the wall’s origin, width and height.">
+        <figcaption>Two tests on Mac delivered 211–212 position and orientation updates per second. We still need to measure accuracy at the moving tip and the delay until paint lands. For a whole facade, we’d also have to align neighboring work areas without visible seams.</figcaption>
+      </figure>
     </div>
   </section>
   <section id="comparison" aria-labelledby="prototype-title">
-    <div class="wrap feature">
+    <div class="wrap split">
       <div class="story">
         <h2 id="prototype-title">Inside the simulator</h2>
         <p>We’ve built a virtual painting studio for Mac and Apple Vision Pro. A Vive tracker can steer the virtual wand on Mac. On Vision Pro, your hand can guide it directly.</p>
-        <p>Watch one, three, five and seven nozzles paint the same mountain scene side by side. The next test is how real paint behaves at the edges.</p>
+        <p>Watch one, three, five and seven nozzles paint the same mountain scene side by side. Multiple heads are a software experiment. The bench design has one.</p>
         <a href="field-guide.html#comparison">Compare the simulated passes <span aria-hidden="true">↗</span></a>
       </div>
       <figure>
@@ -115,7 +170,7 @@
 <footer>
   <div class="wrap">
     <a class="brand" href="./"><img src="assets/mark.svg" width="33" height="33" alt="">Wand Studio</a>
-    <p>Spatial printing concept · Physical prototype in development</p>
+    <p>Single-head prototype in development</p>
     <a href="field-guide.html">Explore the field guide <span aria-hidden="true">↗</span></a>
   </div>
 </footer>

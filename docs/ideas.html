@@ -20,7 +20,7 @@
 <a class="git" href="https://github.com/nathanabrewer/wand-studio"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.04 1.76 2.7 1.25 3.36.96.11-.75.41-1.25.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.11-.29-.51-1.46.12-3.04 0 0 .97-.31 3.17 1.18a11.3 11.3 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04a4.47 4.47 0 0 1 1.19 3.09c0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
 </div></header>
 <main id="main" class="wrap manual">
-<aside><b>On this page</b><a href="#how-wide-is-a-real-mark">How wide is a real mark?</a><a href="#can-a-name-fit-into-one-pass">Can a name fit into one pass?</a><a href="#which-motion-helps-an-unsteady-hand">Which motion helps an unsteady hand?</a><a href="#is-the-mac-useful-in-mixed-reality">Is the Mac useful in mixed reality?</a><a href="#what-could-come-later">What could come later?</a><button type="button" class="btn" id="print">Print / Save PDF</button></aside>
+<aside><b>On this page</b><a href="#how-wide-is-a-real-mark">How wide is a real mark?</a><a href="#can-a-name-fit-into-one-pass">Can a name fit into one pass?</a><a href="#which-motion-helps-an-unsteady-hand">Which motion helps an unsteady hand?</a><a href="#is-the-mac-useful-in-mixed-reality">Is the Mac useful in mixed reality?</a><a href="#hand-guided-uv">Hand-guided UV</a><a href="#a-wider-spray-pass">A wider spray pass</a><a href="#what-could-come-later">What could come later?</a><button type="button" class="btn" id="print">Print / Save PDF</button></aside>
 <article>
 <h1 id="ideas-and-experiments">Ideas and experiments</h1>
 <p>The next step is to bring observations from the first physical samples back into the simulator. Each study below has a question and an outcome that could change the design.</p>
@@ -34,6 +34,14 @@
 <p>Replay the same irregular path using freehand and four wheels. Compare the number of distance and angle exclusions, spill and filled area. Repeat with a new motion seed. A consistent improvement across seeds is stronger evidence than a good result on one pass.</p>
 <h2 id="is-the-mac-useful-in-mixed-reality">Is the Mac useful in mixed reality?</h2>
 <p>Repeat the six-tip RGB comparison across two devices. Record the headset model, network conditions, timing percentiles, pending queue and pixel agreement. Follow the replay with a live hand pass to isolate tracking and texture delay. A faster solver helps only if the results arrive soon enough.</p>
+<h2 id="hand-guided-uv">Hand-guided UV</h2>
+<p>Could a muralist roll an inkjet head across a panel? <a href="https://www.cycjet.com/detail/2602240025">CYCJET already makes a handheld UV marker</a> for text and logos up to 36 mm high. Its <a href="https://www.cycjet.com/detail/revolutionizing-traditional-screen-printing-cycjet-ch3uv-handheld-inkjet-printer-efficiently-powers-marking-upgrades-for-automotive-leaf-springs">industrial example</a> uses an encoder to follow movement and an integrated curing lamp.</p>
+<p>The <a href="https://www.ricoh.com/products/industrial-inkjet-printheads/ricoh-mh5420-mh5440">Ricoh MH5420</a> weighs 155 g on its own. The active strip is <strong>54.1 mm (2.13 inches)</strong> across. Ten feet of travel gives about 1.775 square feet of image before overlap. Covering an eight-foot height takes at least 46 horizontal passes at that width. A complete tool also needs ink delivery, drive electronics, a carriage and a protected curing system.</p>
+<p>Our first experiment would use a dry, weighted carriage on a smooth panel. Wheels would set the gap, an encoder would measure travel along a stripe and the Vive tracker would help locate each stripe on the larger image. Repeat a line from both directions, lift the carriage, then check how closely it realigns. Rough brick, wheel slip and uneven joints all complicate the next pass.</p>
+<p>For perspective, <a href="https://service.wallpen.com/downloads/wallPen%20E2%20User%20Manual%202.1.9%20-%20Web.pdf#page=78">wallPen’s E2 manual, page 78</a> describes laser gap control and a typical 6–8 mm distance for that machine. The correct gap depends on the system. UV exposure and uncured ink require professional controls, including shielding. See <a href="https://www.hse.gov.uk/pubns/guidance/p35.pdf">HSE guidance on UV printing</a>.</p>
+<h2 id="a-wider-spray-pass">A wider spray pass</h2>
+<p>Our <a href="https://paascheairbrush.com/products/a-auar-0">Paasche A-AUAR-0</a> has a listed ⅛–2 inch round pattern. The separate <a href="https://paascheairbrush.com/products/a-auaf-0">A-AUAF-0</a> has a 2–6 inch fan and lists twice the airflow, 2 CFM versus 1 CFM. The <a href="https://www.graco.com/us/en/contractor/product/269515-contractor-flat-tip.html">Graco 515</a> provides a 10-inch reference from a different, airless system. Neither alternative is in the bench build.</p>
+<p>The <a href="https://nathanabrewer.github.io/wand-studio/#coverage">pass comparison</a> counts the full width of the first stripe. Each additional stripe adds its width multiplied by the fraction left after overlap. <a href="https://www.graco.com/us/en/homeowner/support/magnum-content/spray-techniques.html">Graco describes 50% overlap</a> for broad spraying. Each material and head needs its own test for even coverage, paint consumption and edge quality.</p>
 <h2 id="what-could-come-later">What could come later?</h2>
 <div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -52,8 +60,8 @@
 <td>Compare latency variation and packet loss with the existing USB and Wi-Fi tests</td>
 </tr>
 <tr>
-<td>UV inkjet</td>
-<td>Study surface compatibility, the required gap, curing and total system cost with a specialist</td>
+<td>Grip display</td>
+<td>Evaluate the readability of a 128 × 128 grayscale OLED while moving the wand and check how quickly it reflects a missed area</td>
 </tr>
 <tr>
 <td>Washable sponge art</td>
