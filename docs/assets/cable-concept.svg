@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="cable-wall" x1="0" y1="0" x2=".88" y2="1">
+      <stop stop-color="#fffefa"/><stop offset="1" stop-color="#f4faff"/>
+    </linearGradient>
+    <linearGradient id="cable-mint" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#bcfff2"/><stop offset=".18" stop-color="#4be2cf"/><stop offset=".5" stop-color="#00ac99"/><stop offset=".85" stop-color="#008988"/><stop offset="1" stop-color="#07506a"/>
+    </linearGradient>
+    <linearGradient id="cable-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d7edf9"/><stop offset=".28" stop-color="#fffcf1"/><stop offset=".56" stop-color="#d7e6ed"/><stop offset=".85" stop-color="#83a9c0"/><stop offset="1" stop-color="#d9f0fa"/>
+    </linearGradient>
+    <pattern id="cable-marks" width="24" height="24" patternUnits="userSpaceOnUse" x="4" y="4">
+      <circle r="1.1" cx="12" cy="12" fill="#a4c1cf"/>
+    </pattern>
+    <g id="cable-reel" stroke="#102b43" stroke-width="2">
+      <path d="M-29-17q0-5 5-5H3l11 6 7 33-28 12q-3 1-7-1l-12-6q-3-2-3-6Z" fill="#80a9c0"/>
+      <path d="M-26-21l14 6h27l-11-7h-28Z" fill="#fffdf5"/>
+      <rect x="-16" y="-16" width="35" height="44" rx="5" fill="#fffdf5"/>
+      <path d="M-25-7v8m4-7v9" stroke-width="1.6"/>
+      <circle cx="-3" cy="1" r="21.5" fill="#153951"/>
+      <circle cx="4" cy="4" r="21.5" fill="url(#cable-mint)"/>
+      <circle cx="4" cy="4" r="16" fill="#17354a"/>
+      <path d="M4-8A12 12 0 0 0-8 4M4 16A12 12 0 0 0 16 4" stroke="#648798" stroke-width="2.8"/>
+      <circle cx="4" cy="4" r="8.8" fill="url(#cable-chrome)"/>
+      <circle cx="4" cy="4" r="4.2" fill="#fb562b" stroke-width="1.6"/>
+      <path d="M-10 -7A17 17 0 0 1 13-11" stroke="#e7fff7" stroke-width="2"/>
+      <path d="M5-14h.1M5 22h.1m17-18h.1m-36 0h.1" stroke-width="2.4"/>
+    </g>
+  </defs>
+  <path d="M27 246l328-48 39 15-327 48Z" fill="#102b43" opacity=".09"/>
+  <g transform="translate(35 69) skewY(-8)">
+    <path d="M0 0l-8-5h330l8 5v178H0Z" fill="#fffdf5" stroke="#102b43" stroke-width="2.1"/>
+    <path d="M0 0l-8-5v178l8 5Z" fill="#90b2c3" stroke="#102b43" stroke-width="2.1"/>
+    <rect width="330" height="178" fill="url(#cable-wall)" stroke="#102b43" stroke-width="2.1"/>
+    <path d="M2 2h326v174H2Z" fill="url(#cable-marks)" opacity=".58"/>
+    <path d="M12 154v12h12m282 0h12v-12" stroke="#7597af" stroke-width="1.6"/>
+    <path d="M32 139C102 127 98 78 156 86S240 146 294 71" stroke="#d8eaff" stroke-width="30"/>
+    <path d="M32 139C102 127 98 78 156 86Q176 89 199 101" stroke="#0758d2" stroke-width="30"/>
+    <path d="M32 131C99 120 96 67 155 78" stroke="#4383ed" stroke-width="2.6"/>
+    <path d="M49 117C99 95 98 59 153 66m-116 92c35-7 57-26 72-41" stroke="#0758d2" stroke-width="1.6"/>
+    <path d="M41 118h.1m18-11h.1m-30 10h.1m46-21h.1m14-21h.1m-21 74h.1m43-38h.1m-70 53h.1" stroke="#0758d2" stroke-width="2.7"/>
+    <g fill="#102b43" opacity=".12">
+      <rect x="10" y="9" width="49" height="49" rx="13"/>
+      <rect x="276" y="9" width="49" height="49" rx="13"/>
+      <path d="M14 39L158 135l22 23h23l29-31 90-88-3-4-95 89-61 5L18 36Z"/>
+    </g>
+    <path d="M21 7 7 25v12l5 5 15-11m269-18-12 13v14l6 4 15-14" fill="#95b3c2" stroke="#102b43" stroke-width="2.1"/>
+    <path d="M24 31l134 62m51 2 110-66" stroke="#102b43" stroke-width="6"/>
+    <path d="M24 31l134 62m51 2 110-66" stroke="#7393a7" stroke-width="2"/>
+    <use href="#cable-reel" x="39" y="16"/>
+    <use href="#cable-reel" x="307" y="16"/>
+    <g transform="translate(188 111)" stroke="#102b43" stroke-width="2.1">
+      <path d="M-23 1l-16-12v-8l17-6 30 1 9 12-16 18Z" fill="url(#cable-chrome)"/>
+      <path d="M-37-18l12 6m-7-8 12 6" stroke-width="1.4"/>
+      <path d="M-23-23l-6-3-8 6q-4 5 0 11l9 9h9Zm43 0 6-4 10 8q3 4 0 9l-8 10h-11Z" fill="#fefdf5"/>
+      <circle cx="-30" cy="-15" r="4" fill="#fb562b" stroke-width="1.6"/>
+      <circle cx="29" cy="-15" r="4" fill="#fb562b" stroke-width="1.6"/>
+      <path d="M-27 -17Q-24 -22-18-22H11l12 6 1 23-16 19q-8 6-16 3l-8-5-15-24q-2-7 4-17Z" fill="#62899f"/>
+      <path d="M-25-17h39q13 0 12 13Q25 6 11 24q-10 12-22 0L-25 4q-7-11 0-21Z" fill="url(#cable-chrome)"/>
+      <path d="M-22-17h38q9 1 9 10v5h-51v-8q0-5 4-7Z" fill="url(#cable-mint)"/>
+      <path d="M-18 -13H10" stroke="#e2fff6" stroke-width="1.6"/>
+      <circle cy="5" r="17" fill="#193d56"/>
+      <circle cx="4" cy="7" r="16" fill="url(#cable-mint)"/>
+      <circle cx="4" cy="7" r="10.5" fill="url(#cable-chrome)"/>
+      <circle cx="4" cy="7" r="5.2" fill="#fb562b"/>
+      <path d="M-8 2q3-7 10-7m-17 14 3 4" stroke="#eefff8" stroke-width="1.6"/>
+      <path d="M-11-20v-5Q-1-29 10-25v6q-9 4-21-1Z" fill="#00ac99"/>
+      <ellipse cy="-25" rx="10.5" ry="3.4" fill="#294859"/>
+      <path d="M3 -25h2" stroke="#fb562b"/>
+    </g>
+  </g>
+</svg>
