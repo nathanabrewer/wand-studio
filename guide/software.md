@@ -18,6 +18,8 @@ Three apps share the work of finding a surface, fitting artwork to it and rehear
 
 ## Wand Studio · Mac
 
+For a quick rehearsal without a headset, open **Floating canvas**. Move a Vive tracker to see the virtual wand in 3D. Hold it upright where you want the center of the mural, press **C** and sweep across the virtual wall.
+
 Import a building model in OBJ format and choose the face to paint. Place the artwork and check the projected wand with a mouse or Vive tracker. Three matching wall points register the tracker frame. A known offset locates the nozzle relative to the tracker. Check the center and each corner before trusting the overlay.
 
 For **Mac Assist**, start sharing in Wand Studio and select the paired Mac from the headset. The Mac receives a raster stencil and settings, then processes virtual tip motion or sweep steps. It returns paint changes and updated simulation state. Hand tracking and rendering stay on Vision Pro.

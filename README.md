@@ -1,12 +1,16 @@
 # Wand Studio
 
-A spatial paint printer in development. Move a tracked wand across a wall and the simulator lays down paint where the image still needs it. The same picture can be rehearsed with a handheld wand, a wheeled carriage or a two-string plotter.
+**Wave a wand. Paint a mural.** Imagine sweeping an arm across a blank wall and watching a picture appear. You choose the artwork and move the wand. The software decides where to add color.
 
-**[Open the interactive field guide](https://nathanabrewer.github.io/wand-studio/)** · [Watch four sweeps side by side](https://nathanabrewer.github.io/wand-studio/#comparison) · [Download the parts list](docs/data/parts.csv)
+**[Explore Wand Studio](https://nathanabrewer.github.io/wand-studio/)** · [Try the wand](https://nathanabrewer.github.io/wand-studio/#try) · [Watch the simulator](https://nathanabrewer.github.io/wand-studio/#comparison)
 
-![Six-nozzle color study on the mountain sample in Wand Space](docs/assets/color-sweep.jpg)
+![Concept rendering of an artist painting a hummingbird mural with a wand](docs/assets/mural.webp)
+
+*Concept rendering.* The Mac and Vision Pro simulators let us rehearse the same mural freehand, on four wheels or suspended from two strings. Physical paint tests are ahead.
 
 ## Project notebook
+
+[Open the field guide](https://nathanabrewer.github.io/wand-studio/field-guide.html) · [Compare four simulated sweeps](https://nathanabrewer.github.io/wand-studio/field-guide.html#comparison) · [Download the parts list](docs/data/parts.csv)
 
 | Chapter | What you can explore |
 |---|---|

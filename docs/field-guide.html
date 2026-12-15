@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field guide · Wand Studio</title>
+<meta name="description" content="Follow a spatial paint printer from a mixed-reality model to the bench. Browse build sheets, software, timing results and a four-way nozzle comparison.">
+<meta name="theme-color" content="#fafbf8">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/studio.css">
+<script defer src="assets/studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="./"><img width="37" height="37" src="assets/mark.svg" alt="">Wand Studio</a>
+<nav aria-label="Guide">
+<a href="build.html">Build sheets</a><a href="specs.html">Specs</a><a href="software.html">Software</a><a href="automations.html">Automations</a><a href="ideas.html">Ideas</a>
+</nav>
+<a class="git" href="https://github.com/nathanabrewer/wand-studio"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.04 1.76 2.7 1.25 3.36.96.11-.75.41-1.25.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.11-.29-.51-1.46.12-3.04 0 0 .97-.31 3.17 1.18a11.3 11.3 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04a4.47 4.47 0 0 1 1.19 3.09c0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<section class="wrap hero">
+<div class="intro">
+<h1>Wand Studio field guide.</h1>
+<p>Explore the parts, software and experiments behind the mural printer. Drag the slider to see how two strings could guide the print head.</p>
+<div class="actions"><a class="btn primary" href="build.html">Explore the build</a><a class="link" href="#comparison"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 7.5 17 12l-7 4.5z" fill="currentColor"/></svg>Watch the demo</a></div>
+</div>
+<figure class="plot">
+<svg class="mural" viewBox="0 0 680 447" role="img" aria-label="Illustration of two cables guiding a print head over a mountain and lake mural">
+<defs>
+ <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.05" fill="#96a59e" opacity=".48"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(21)"><circle cx="2" cy="2" r=".79" fill="#002d6c" opacity=".62"/></pattern>
+ <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><circle cx="2" cy="2" r="1" fill="white" opacity=".45"/></pattern>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff4829"/><stop offset=".55" stop-color="#ff7530"/><stop offset="1" stop-color="#ffc036"/></linearGradient>
+ <linearGradient id="lake" x2=".85" y2=".1"><stop stop-color="#08bda5"/><stop offset="1" stop-color="#0676e9"/></linearGradient>
+ <path id="tree" d="M0 -53 -6 -37 -3 -38 -10 -26 -6 -28 -13 -13 -8 -15 -16 0 16 0 8 -15 13 -13 6 -28 10 -26 3 -38 6 -37Z"/>
+ <g id="grove"><use href="#tree" transform="translate(-19) scale(.64)"/><use href="#tree" transform="translate(-8) scale(.8)"/><use href="#tree" transform="translate(6) scale(1.15)"/><use href="#tree" transform="translate(19) scale(.78)"/><use href="#tree" transform="translate(28) scale(.54)"/></g>
+ <path id="peak" d="m74 306 74-88 17 8 55-52 19 8 40-35 10 2 53-56 20 28 9-2 38 47 20 6 8 14 19 2 65 69 16-9 51 58z"/>
+ <g id="picture">
+ <circle cx="425" cy="182" r="137" fill="url(#sun)"/>
+ <circle cx="425" cy="182" r="137" fill="url(#screen)" opacity=".5"/>
+ <path stroke="#fafbf8" stroke-width="3.8" d="M429 151h149M481 160h87M508 169h64M477 178h110M482 187h96M475 196h107M485 205h86M493 214h103M487 223h90M500 232h78"/>
+ <g fill="#102e49"><defs><path id="bird" d="M0 0q12-2 21 6 9-14 27-12-17 3-24 19l-4 1Q12 4 0 0"/></defs><use href="#bird" transform="translate(139 120) rotate(-6)"/><use href="#bird" transform="translate(211 87) scale(.75) rotate(12)"/><use href="#bird" transform="translate(232 135) scale(.52)"/></g>
+ <path d="M65 304 92 254 156 192 187 211 213 197 275 267 411 246 502 157 517 173 529 173 610 259 620 305Z" fill="#69ddca"/>
+ <path d="m441 226 61-69-15 38 32-8-20 25 36-13 69 73-108 12Z" fill="#0aafad"/>
+ <path d="m67 286 89-94-14 38 20-9 17 8-47 68Z" fill="#10bdb5"/>
+ <use href="#peak" fill="#0c68e5"/>
+ <use href="#peak" fill="url(#dots)"/>
+ <path d="m342 93 20 28 9-2 38 47 20 6 8 14 19 2 65 69-73-40 10 19-72-52-25-4-28-50-57 57 1-17-54 55 68-78Z" fill="#143d87"/>
+ <path d="m342 93-53 56-10-2-40 35-19-8-55 52 55-32 1 14 32-20 12 2-27 34 51-40-1-9 16-11 4 11 23-26 20 11-8-25 31 25 14 1 18 17 15 1 28 20-13-13-7-14-20-6-38-47-9 2Z" fill="#fafbf8"/>
+ <path d="m342 93-20 45 18-15 31 23-9-25Z" fill="#afede2"/>
+ <path d="m134 305 86-74-14 30 65-41-12 21 39-28-1-12 33-30 25 21-13-25 98 91 57-38 21 3 61 86Z" fill="#073e95"/>
+ <path d="m202 289 95-77-17 30 21-7 31-45-15 36 17-6-9 35-42 30Z" fill="#088ef2"/>
+ <path d="M69 300v-40l26-14 32 11 18-10 29 16 37 10 41 18 31 12 93-31 68-15 38-22 58 9 25-20 44 14 10 15v55Z" fill="#04b79e"/>
+ <path d="M74 301v-51l33 3 37 18 39 2 92 32h148l98-45 63-7 34-12v63Z" fill="url(#dots)"/>
+ <g fill="#102e49">
+ <use href="#grove" transform="translate(100 308) scale(1.3 1.5)"/>
+ <use href="#grove" transform="translate(145 308) scale(.82 .99)"/>
+ <use href="#grove" transform="translate(177 308) scale(.55 .62)"/>
+ <use href="#grove" transform="translate(202 308) scale(.48 .4)"/>
+ <use href="#grove" transform="translate(590 308) scale(-1.4 1.86)"/>
+ <use href="#grove" transform="translate(545 308) scale(-.94 1.18)"/>
+ <use href="#grove" transform="translate(512 308) scale(-.7 .82)"/>
+ <use href="#grove" transform="translate(483 308) scale(-.65 .55)"/>
+ <use href="#grove" transform="translate(459 308) scale(-.45 .35)"/>
+ <path d="M53 302q122-21 216 7l112-3q54-6 90-4 70-18 164-1l-9 10H60Z"/>
+ </g>
+ <g fill="url(#lake)">
+ <path d="M61 316h562l-16 9H72ZM95 330h497l-13 8H109ZM123 343h436l-16 8H139ZM145 356h375l-18 8H165ZM188 369h301l-18 8H214ZM223 382h230l-16 8H240ZM268 395h144l-15 8H284ZM311 408h67l-12 6h-42Z"/>
+ </g>
+ <path fill="none" stroke="#fafbf8" stroke-width="11" d="M191 320h65m86 13h52m87 0h20m-305 13h25m119 13h12m45 0h34m-160 14h61m23 13h39"/>
+ <path fill="none" stroke="#ff6534" stroke-width="6" d="M360 321h61m-14 13h32m-111 13h67m-38 14h34m-45 13h19m-44 12h27"/>
+ </g>
+ <clipPath id="progressClip"><rect id="painted" width="680" height="383"/></clipPath>
+ <g id="reel"><rect x="-18" y="-16" width="36" height="35" rx="7" fill="#102e49"/><circle r="11" fill="#fafbf8"/><circle r="7" fill="#0b60eb"/><circle r="2.6" fill="#102e49"/></g>
+</defs>
+<rect width="680" height="447" fill="url(#paper)"/>
+<use href="#picture" opacity=".14"/><use href="#picture" clip-path="url(#progressClip)"/>
+<path id="cords" d="M32 29 421 383 648 29" stroke="#12283e" stroke-width="1.85" fill="none"/>
+<use href="#reel" x="32" y="29"/><use href="#reel" x="648" y="29"/>
+<g id="head" transform="translate(421 383)">
+ <rect x="-27" y="-14" width="54" height="31" rx="7" fill="#102e49" stroke="#fafbf8" stroke-width="2"/>
+ <path d="M-18-5h9m-9 5h9m18 0h9m-9-5h9" stroke="#4fcfc1" stroke-width="2.8" stroke-linecap="round"/>
+ <circle r="9" fill="#fafbf8"/><circle r="5.6" fill="#ff532c"/><path d="M-5 17h10l-2 7h-6Z" fill="#0c2743"/>
+</g>
+</svg>
+<figcaption><button type="button" id="play" aria-label="Play illustrated sweep"><span aria-hidden="true">▶</span></button>
+<label for="sweep">Two-string preview</label><input id="sweep" type="range" value="90" min="0" max="100" step=".1" aria-label="Illustrated sweep progress"><output for="sweep">90%</output></figcaption>
+</figure>
+</section>
+<section class="study" id="comparison">
+<div class="wrap split">
+<div class="how">
+<h2>One wall, four passes.</h2>
+<p>Watch 1, 3, 5 and 7 nozzles paint the same mountain scene in Wand Space. Each setup gets a clean wall and the same clock.</p>
+<div class="tabs" role="group" aria-label="Compare nozzle counts">
+<button aria-pressed="true">1 tip</button><button aria-pressed="false">3 tips</button><button aria-pressed="false">5 tips</button><button aria-pressed="false">7 tips</button>
+</div>
+<dl id="results" aria-live="polite"><div><dt>Model time</dt><dd>5m 56s</dd></div><div><dt>Coverage</dt><dd>100%</dd></div><div><dt>Extra parts</dt><dd>$0</dd></div></dl>
+<p class="fine">Simulated on a 1.2 × 0.8 m practice wall. Added cost includes heads and valves. Cups are optional.</p>
+<a class="link" href="specs.html">See the full comparison</a>
+</div>
+<figure><video preload="none" controls playsinline poster="assets/compare-final.jpg" aria-label="Silent recording of the simulated four-way sweep comparison" src="assets/compare-sweeps.mp4"></video><figcaption>Vision Pro simulator at 12× playback. <a href="assets/compare-sweeps.mp4">Open video</a></figcaption></figure>
+</div>
+</section>
+<section class="wrap directory"><div><h2>Field guide</h2><p>Follow the prototype from its first parts list to the tests that will shape the next build.</p></div>
+<div class="chapters">
+<a href="build.html"><strong>Build sheets</strong><span>Parts, costs and open checks</span></a>
+<a href="specs.html"><strong>Specifications</strong><span>Spray patterns and mural timing</span></a>
+<a href="software.html"><strong>Software</strong><span>Vision Pro, Mac and iPhone</span></a>
+<a href="automations.html"><strong>Automations</strong><span>Motion replay and response tests</span></a>
+<a href="ideas.html"><strong>Ideas</strong><span>What to measure next</span></a>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="./"><img width="29" height="29" src="assets/mark.svg" alt="">Wand Studio</a><p>Research prototype. Paint and wall times are simulated.</p><a href="https://github.com/nathanabrewer/wand-studio">Public notebook ↗</a></div></footer>
+</body>
+</html>
