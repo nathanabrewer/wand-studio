@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spray playground · Wand Studio</title>
+<meta name="description" content="Test a single-color mural pass with a hand-guided head, a gimbal or four wheels. Compare spray fans and UV inkjet on your own artwork.">
+<meta name="theme-color" content="#101a25">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%235ee0c7' d='M22 3h11L17 42H6zM34 10h10L31 42H21z'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;--bg:#0c151e;--panel:#14212e;--light:#1e3041;--edge:#304150;
+  --ink:#f1f6fa;--muted:#a7bbca;--mint:#72ead0;--orange:#ff885c;
+  font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button,select,input{font:inherit;color:inherit;accent-color:var(--mint)}
+button,select,input[type=number]{min-height:38px;border:1px solid transparent;border-radius:8px;padding:.55rem .85rem;background:var(--light);font-weight:550;font-size:.92rem}
+button,.brand,.line,.quiet,.inline,.mast,.topactions,.toolbar,.under,.ink,.transport,.hud,.dialogHead,.settingTitle,footer{display:flex;align-items:center;gap:8px}
+button{justify-content:center;white-space:nowrap}
+button:hover,select:hover,a:hover{color:var(--mint)}
+button:disabled,select:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,#wall:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+select,input[type=number]{border-color:#374c60;min-width:0;padding-left:.6rem}
+select{cursor:pointer;padding-right:.42rem}
+svg.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+.frame{width:min(1460px,95%);margin:auto}
+header{border-bottom:1px solid #243441;background:#101a25}
+.mast{height:65px;gap:18px}
+.brand,h1{font-size:1.24rem;letter-spacing:-.047em;line-height:1;font-weight:700}
+.crumb{color:#5f7182}
+h1{font-weight:500;color:#c7d8e7}
+.topactions{margin-left:auto;gap:20px}
+.quiet,.link,.close{background:none;color:#c1d1df;padding-inline:6px}
+.link{color:var(--mint);min-height:30px;font-size:.86rem;font-weight:550;padding:0}
+.quiet{font-size:.91rem;font-weight:500}
+button.quiet:hover,.close:hover{background:#203347}
+.outline{background:transparent;border-color:#465967}
+.primary{color:#062920;background:var(--mint);font-weight:700}
+.primary:hover{color:#072117;background:#a2f5e4}
+main.frame{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,27vw,380px);gap:22px;margin-top:21px;align-items:start}
+.board,aside{min-width:0}
+.board{padding:0 4px}
+.toolbar,.hud,.under,.settingTitle,.dialogHead,footer{justify-content:space-between}
+.toolbar{margin-bottom:12px;gap:6px}
+#art{font-size:.97rem;border-color:transparent;background:var(--bg);font-weight:650;padding-left:0}
+#guide[aria-pressed=true],#guide:hover{color:var(--mint)}
+#importOptions,#importOptions label{display:flex;gap:12px;align-items:center;font-size:.88rem}
+#importOptions{flex-wrap:wrap;margin-bottom:16px}
+#importOptions input{margin:0}
+#stage{position:relative;height:clamp(375px,min(56vh,43vw),730px);display:grid;place-items:center;overflow:hidden;border-radius:12px;border:1px solid #2c3f4e;background-color:#1a2b38;background-image:radial-gradient(#7594a144 .85px,transparent 1px);background-size:16px 16px}
+#easel{position:relative;transform:translateY(5px);isolation:isolate}
+#wall{display:block;width:100%;height:100%;background:#ebe9e2;box-shadow:0 8px 22px #06111b77;cursor:none;touch-action:none}
+#measureX,#measureY,.hud,.telemetry,.numbers strong,.range output,.data{font:500 .81rem/1.35 ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+#measureX,#measureY{position:absolute;color:#d9e7f2;display:flex;align-items:center;gap:10px;pointer-events:none;white-space:nowrap;text-shadow:0 2px 3px #0008}
+#measureX{bottom:calc(100% + 9px);width:100%}
+#measureY{left:-24px;top:100%;transform-origin:0 0;transform:rotate(-90deg)}
+#measureX:before,#measureY:before,#measureX:after,#measureY:after{content:"";flex:1;height:1px;background:#658094}
+#pointer{pointer-events:none;position:absolute;border:2px solid #ed521d;box-shadow:0 0 0 1px #fff9,inset 0 0 0 1px #fff8;border-radius:100%;transform:translate(-50%,-50%);min-width:7px;min-height:7px}
+#pointer.uv{border-radius:0;min-width:4px}
+#pointer i:before,#pointer i:after{position:absolute;background:#df4008;content:"";width:14px;height:2px;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 2px white}
+#pointer i:after{transform:translate(-50%,-50%) rotate(90deg)}
+#drop{display:none}
+#stage.over #drop{pointer-events:none;display:grid;place-items:center;position:absolute;inset:0;background:#102837f5;color:var(--mint);border:2px dashed;font-size:1.2rem}
+.hud{margin:9px 0 14px;color:var(--muted);min-height:19px}
+#liveState{display:flex;align-items:center;gap:8px;color:var(--ink)}
+#liveState:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
+#liveState.warn:before{background:var(--orange)}
+.transport{gap:10px}
+.transport button,.transport select{height:43px}
+#compare{margin-left:auto}
+#run{min-width:145px}
+progress{width:100%;appearance:none;height:4px;border:none;border-radius:3px;background:#314454;display:block;margin:16px 0;overflow:hidden}
+progress::-webkit-progress-bar{background:#314454}
+progress::-webkit-progress-value{background:var(--mint)}
+progress::-moz-progress-bar{background:var(--mint)}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:14px}
+.numbers>div{border-left:1px solid var(--edge);padding:0 1.5vw}
+.numbers>div:first-child{border:0;padding:0}
+.numbers span{color:var(--muted);font-size:.83rem}
+.numbers strong{display:block;color:white;font-size:clamp(1rem,1.57vw,1.48rem);letter-spacing:-.055em;padding-top:3px;white-space:nowrap}
+#filled{color:var(--mint)}
+#spill{color:#ffac89}
+#hint,.fine,footer{font-size:.87rem;color:var(--muted);line-height:1.48}
+#hint{min-height:1.5em}
+.under{border-top:1px solid var(--edge);margin-top:16px;padding-top:12px;flex-wrap:wrap;gap:9px}
+.inline,.ink{font-weight:500;font-size:.87rem;color:#c3d3dd}
+.inline input{margin:0;width:16px;height:16px}
+.ink:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--swatch,#215be5);border:1px solid #ffffff63}
+aside{background:var(--panel);border:1px solid var(--edge);border-radius:14px}
+.section{padding:18px}
+.mounts{border-bottom:1px solid var(--edge)}
+.settingTitle{margin-bottom:11px}
+h2{font-size:1.1rem;letter-spacing:-.03em}
+.seg{display:flex;gap:4px;padding:4px;border-radius:9px;background:#0c1721;min-width:0}
+.seg button{flex:1;min-height:34px;padding:5px 3px;background:none;font-size:.86rem;color:#c1d0da;font-weight:550}
+.seg button:hover{color:white}
+.seg button[aria-pressed=true]{background:#2a4153;box-shadow:0 1px 4px #06101c40;color:#fff;border-color:#425869;border-radius:6px}
+#mount button[aria-pressed=true],#comparisonMode button[aria-pressed=true]{background:#19443f;color:#90f9df;border-color:#30736d}
+.cutaway{margin:12px 0 9px;background:#0d1924;border:1px solid #273a49;border-radius:9px;overflow:hidden}
+#rigView{width:100%;height:118px;display:block}
+.telemetry{border-top:1px solid #293946;display:flex;justify-content:space-between;gap:5px;text-align:center;padding:9px;font-size:.76rem;color:#d4e7ef}
+#mountNote{min-height:2.9em}
+.control{padding-top:12px}
+.tabs{padding:0;background:transparent;border-radius:0;border-bottom:1px solid var(--edge);margin-bottom:16px}
+.tabs button,.tabs button[aria-pressed=true]{color:var(--muted);border-radius:0;background:none;box-shadow:none;padding-bottom:13px;border:0;border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.pane>label:not(.inline),.pair label,.range label{display:block;font-size:.88rem;font-weight:550}
+.pane>select,.pair input{width:100%;margin-top:6px;font-size:.9rem}
+.pane p.fine{margin-top:9px}
+#modes{margin-top:14px}
+.range,.pair{margin-block:15px}
+.range label{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.range output{color:var(--mint);font-size:.86rem}
+.range input{display:block;width:100%;margin:7px 0 0;height:14px;cursor:pointer}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+small{color:var(--muted);font-size:.79rem}
+#adjustBox small{margin-left:auto}
+#surfaceType{margin-bottom:4px}
+.lower,footer{grid-column:1/-1;display:flex;gap:32px;border-top:1px solid var(--edge);padding-top:22px}
+.oledwrap,.summary{display:flex;align-items:center;gap:20px}
+.oledwrap{flex:1 1 37%}
+.oledwrap p,.summary p{margin-top:6px}
+.summary{flex:1 1 58%;display:block;align-content:center}
+#display{width:122px;height:122px;image-rendering:pixelated;border:8px solid #24323f;border-radius:10px;box-shadow:0 0 0 1px #465662}
+footer{justify-content:flex-start;gap:24px;padding-block:12px 24px}
+footer span{margin-right:auto}
+#toast{background:#223c50;color:white;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:12px 20px;border-radius:8px;box-shadow:0 4px 24px #0008;z-index:4;max-width:93vw;width:max-content}
+dialog{border-radius:16px;background:var(--panel);border:1px solid #425869;padding:24px;color:inherit;max-height:90dvh;width:min(98%,690px)}
+dialog::backdrop{background:#020912c9}
+.dialogHead{margin-bottom:16px}
+.dialogHead h2{font-size:1.48rem}
+#info h3{font-size:1rem;margin-top:18px}
+#info p,#conditions,#conclusion{font-size:.94rem;color:#c4d5df;margin-top:8px}
+#info a{color:var(--mint);text-decoration:underline}
+#results{width:min(1140px,97%)}
+#comparisonMode{max-width:365px}
+#cards{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:14px;margin:20px 0}
+.card{background:#0e1b25;border-radius:10px;padding:14px;border:1px solid #314251;min-width:0}
+.card canvas{width:100%;height:clamp(125px,15vw,250px);object-fit:contain;background:#1c2d3a;border-radius:4px;display:block}
+.card h3{font-size:1.05rem;margin-bottom:5px}
+.card small{display:block;margin-bottom:10px}
+.card button{width:100%;margin-top:12px}
+.card .data{display:grid;grid-template-columns:1fr auto;gap:5px;margin-top:11px}
+.data b{text-align:right;color:var(--mint)}
+#conclusion{margin-bottom:16px}
+@media(min-width:961px) and (max-height:820px){
+  .mast{height:54px}main.frame{margin-top:13px}#stage{height:clamp(320px,53vh,500px)}
+  .section{padding:13px 16px}#rigView{height:92px}
+  .transport button,.transport select{height:38px}
+  .numbers>div{padding:0 1vw}
+}
+@media(max-width:960px){
+  main.frame{grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+  .section{padding:12px}
+  .guideLink{display:none}
+  .toolbar,.line,.transport{gap:4px}
+  #run{min-width:0}
+  #upload span{display:none}
+  .transport>*,.quiet{padding-inline:6px}
+  .numbers>div{padding:0 8px}
+  .numbers span{font-size:.75rem}
+  .topactions{gap:12px}
+  .lower{gap:18px}
+  #cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:785px){
+  main.frame{display:flex;flex-direction:column;margin-top:10px;gap:16px}
+  .board,aside{width:100%;padding-inline:0}
+  .mast{height:57px;gap:8px}
+  .brand,h1{font-size:1.1rem}.brand{gap:4px}.brand svg{width:26px}
+  .frame{width:min(94%,640px)}
+  #stage{height:clamp(256px,64vw,410px)}
+  .lower{flex-direction:column}
+  .section{padding:16px}
+  .cutaway{display:grid;grid-template-columns:1fr 105px}
+  .telemetry{flex-direction:column;justify-content:center;gap:9px;align-items:start;border-top:none;border-left:1px solid var(--edge)}
+  .numbers strong{font-size:1.14rem}
+  .toolbar{margin-bottom:6px}
+  .numbers strong{white-space:normal}
+  #copy span,.guideLink{display:none}
+  .topactions{gap:3px}
+  #copy{padding:8px}
+  .hud{font-size:.75rem}
+  footer{flex-wrap:wrap;gap:8px 20px}
+  footer span{width:100%}
+}
+@media(max-width:535px){
+  .frame{width:94%}
+  .topactions button{font-size:.78rem}
+  .brand,h1{font-size:.97rem}
+  .transport button,.transport select{font-size:.8rem;height:39px}
+  .transport button{gap:5px}
+  #compare .icon{display:none}
+  .numbers strong{font-size:clamp(.78rem,3.65vw,1.09rem)}
+  .numbers span{font-size:.69rem}
+  .numbers>div{padding-inline:6px}
+  .numbers{grid-template-columns:1fr .96fr 1.1fr 1.2fr 1.05fr}
+  #art{max-width:126px;font-size:.86rem;padding-right:0}
+  .quiet,.ink,.inline{font-size:.8rem}
+  .ink{gap:5px}.ink select{font-size:.8rem}
+  #save{padding-inline:0}
+  #guide,#clear{gap:4px}
+  #cards{grid-template-columns:1fr}
+  dialog{padding:16px}
+  .card canvas{height:180px}
+}
+@media(max-width:370px){
+  .mast{gap:4px}.brand,h1{font-size:.84rem}.brand{white-space:nowrap}.topactions #copy{padding:4px}
+  .brand svg{width:21px}#help{font-size:.74rem}
+  #run .icon,#clear .icon{display:none}
+  .under{justify-content:flex-start}
+  .numbers>div{padding-inline:3px}
+  .numbers strong{font-size:.73rem}
+  .hud{font-size:.69rem}
+  .cutaway{grid-template-columns:1fr 87px}
+  .telemetry{font-size:.69rem}
+}
+
+
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="ico-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="ico-clear" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+<symbol id="ico-eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="ico-compare" viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/></symbol>
+<symbol id="ico-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+<symbol id="ico-pause" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="4"/></symbol>
+<symbol id="ico-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="ico-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3"/></symbol>
+<symbol id="ico-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></symbol>
+</svg>
+<header>
+<div class="frame mast">
+<a class="brand" href="./" aria-label="Wand Studio home"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path fill="#f7faff" d="M22 3h11L17 42H6z"/><path fill="#5390ff" d="M34 10h10L31 42H21z"/><circle cx="10" cy="13" r="6" fill="#ff7445"/><circle cx="39" cy="35" r="4" fill="#57d9c2"/></svg>Wand Studio</a>
+<span class="crumb">/</span><h1>Playground</h1>
+<div class="topactions">
+<button class="quiet" id="help">How it works</button>
+<a href="field-guide.html" class="quiet guideLink">Field guide ↗</a>
+<button id="copy" aria-label="Copy setup link" class="outline"><svg class="icon"><use href="#ico-copy"/></svg><span>Copy setup</span></button>
+</div>
+</div>
+</header>
+<main class="frame">
+<section class="board" aria-label="Painting surface">
+  <div class="toolbar">
+    <div class="line">
+      <select id="art" aria-label="Artwork"><option value="alpine">Alpine lake</option><option value="bird">Hummingbird</option><option value="letter">Block lettering</option><option value="test">Test stripes</option><option value="solid">Solid fill</option><option hidden value="custom">My artwork</option></select>
+      <button id="upload" class="quiet" aria-label="Import artwork"><svg class="icon"><use href="#ico-upload"/></svg><span>Import</span></button>
+      <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>
+    <div class="line">
+      <button id="guide" class="quiet" aria-pressed="true" aria-label="Show stencil"><svg class="icon"><use href="#ico-eye"/></svg>Stencil</button>
+      <button id="clear" class="quiet"><svg class="icon"><use href="#ico-clear"/></svg>Clear</button>
+    </div>
+  </div>
+  <div id="importOptions" hidden><label>Darkness threshold <input id="threshold" type="range" min="2" max="254" value="155"></label><label><input id="invert" type="checkbox"> Invert</label><small>Changes clear paint</small></div>
+  <div id="stage">
+    <div id="easel">
+      <span id="measureX"></span><span id="measureY"></span>
+      <canvas id="wall" width="960" height="640" tabindex="0" aria-label="Paint wall. Drag with mouse or touch. Use arrow keys to move and hold Space to paint."></canvas>
+      <div id="pointer"><i></i></div>
+    </div>
+    <div id="drop">Drop a PNG, JPEG or WebP</div>
+  </div>
+  <div class="hud"><span id="liveState" role="status">Drag to paint</span><span id="where">X —  Y —</span></div>
+  <div class="transport">
+    <button class="primary" id="run"><svg class="icon"><use href="#ico-play"/></svg><span>Auto sweep</span></button>
+    <select id="playback" aria-label="Playback speed" title="Playback speed"><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option><option value="16">16×</option><option value="64">64×</option><option value="256">256×</option></select>
+    <button id="finish" class="quiet">Finish</button>
+    <button id="compare" class="outline"><svg class="icon"><use href="#ico-compare"/></svg>Compare</button>
+  </div>
+  <progress id="progress" value="0" max="1" aria-label="Auto sweep progress"></progress>
+  <div class="numbers">
+    <div><span>Filled</span><strong id="filled">0%</strong></div>
+    <div><span>Spill</span><strong id="spill">0%</strong></div>
+    <div><span>Rows</span><strong id="rows">0 / 0</strong></div>
+    <div><span>Sim. time</span><strong id="elapsed">0:00</strong></div>
+    <div><span>Full sweep</span><strong id="estimate">—</strong></div>
+  </div>
+  <p id="hint">Drag to paint or run an automatic sweep. Gray marks the target.</p>
+  <div class="under">
+    <label class="ink">One color <select id="ink" aria-label="Paint color"><option value="blue">Cobalt</option><option value="red">Vermilion</option><option value="black">Black</option><option value="green">Pine</option></select></label>
+    <label class="inline"><input id="heat" type="checkbox"> Show misses &amp; spill</label>
+    <button id="save" class="quiet"><svg class="icon"><use href="#ico-down"/></svg>Save PNG</button>
+  </div>
+</section>
+
+<aside aria-label="Playground settings">
+  <div class="section mounts">
+    <div class="settingTitle"><h2>Wand setup</h2><button id="resetAll" class="link">Reset all</button></div>
+    <div class="seg" id="mount" role="group" aria-label="Wand mount">
+      <button data-value="hand">Freehand</button><button data-value="wheels" aria-pressed="true">4 wheels</button><button data-value="gimbal">Gimbal</button>
+    </div>
+    <div class="cutaway">
+      <svg id="rigView" viewBox="0 0 320 127" role="img" aria-label="Side view of handle angle, head, spray cone and wall. The two near wheels represent a four-wheel carriage.">
+<defs>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#a2c2d8"/><stop offset=".35" stop-color="#516c83"/><stop offset="1" stop-color="#293f51"/></linearGradient>
+ <linearGradient id="fan"><stop stop-color="#8cb4ff"/><stop offset="1" stop-color="#3979ff" stop-opacity=".22"/></linearGradient>
+ <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#587487" stroke-width="1"/></pattern>
+ <g id="wheel"><circle r="10" fill="#0a111a" stroke="#9daeba" stroke-width="1.5"/><circle r="5.5" fill="#526d7c"/><circle r="2.5" fill="#90fde0"/></g>
+</defs>
+<path d="M0 64H290" stroke="#5b768b" stroke-dasharray="3 4"/>
+<path d="M290 0h30v127h-30Z" fill="url(#hatch)"/>
+<path d="M290 0v127" stroke="#c8d4dd" stroke-width="2.4"/>
+<path id="beam" fill="url(#fan)" stroke="#7eacff" stroke-opacity=".85"/>
+<path id="axis" stroke="#91baff" stroke-dasharray="3 3"/>
+<g id="handle">
+  <rect x="-133" y="-5" width="137" height="10" rx="4" fill="url(#metal)" stroke="#657f90"/>
+  <path d="M-84 -3H-10" stroke="#b5d2e5" stroke-width="2"/>
+  <rect x="-129" y="-10" width="67" height="20" rx="5" fill="#243748" stroke="#7895a6"/>
+  <path d="M-121 -7h48" stroke="#5e7789" stroke-width="12" stroke-dasharray="2 4"/>
+  <path d="M-65 -10v20" stroke="#77ebd2" stroke-width="5"/>
+</g>
+<g id="nozzle">
+ <g id="carriage" fill="none" stroke-linejoin="round">
+  <path id="bars" d="M24 0V-42H125M24 0V42H125" stroke="#7196a6" stroke-width="6"/>
+
+  <path d="M43 -42L20 -14M43 42L20 14" stroke="#4d7487" stroke-width="3"/>
+  <use id="near" href="#wheel" x="125" y="-42"/><use id="far" href="#wheel" x="125" y="42"/>
+ </g>
+ <g id="servo"><rect x="-11" y="-20" width="38" height="40" rx="9" fill="#223f4d" stroke="#7cf8d9" stroke-width="2"/><path d="M-5 -14H20M-5 14H20" stroke="#659284"/></g>
+ <rect x="4" y="-12" width="43" height="24" rx="5" fill="url(#metal)" stroke="#afcddd"/>
+ <rect x="14" y="-12" width="19" height="24" fill="#23b3a2"/>
+ <path d="M47 -9h11l10 6v6L58 9H47Z" fill="url(#metal)" stroke="#d5e4ee"/>
+ <path d="M53 -9V9" stroke="#ced9e4" stroke-width="2"/>
+ <circle r="9.5" fill="#203141" stroke="#f7b28a" stroke-width="2"/>
+ <circle r="5" fill="#ff925a"/>
+</g>
+<circle id="hit" r="3.3" cx="290" cy="64" fill="#ff9866"/>
+</svg>
+
+      <div class="telemetry"><span id="tipGap"></span><span id="tipAngle"></span><span id="spot"></span></div>
+    </div>
+    <p id="mountNote" class="fine"></p>
+  </div>
+  <div class="section control">
+    <div class="seg tabs" id="tabs" role="group" aria-label="Settings group"><button data-value="paint" aria-pressed="true">Paint</button><button data-value="motion">Motion</button><button data-value="surface">Wall</button></div>
+    <div class="pane" id="paint">
+      <label for="head">Applicator</label>
+      <select id="head"><option value="round">Paasche · Round</option><option value="fan">Paasche · Vertical fan</option><option value="airless">Graco 515 · Airless fan</option><option value="uv">Ricoh MH5420 · UV inkjet</option></select>
+      <p class="fine" id="headNote"></p>
+      <div id="modes" class="seg" role="group" aria-label="Spray mode"><button data-value="continuous" aria-pressed="true">Continuous</button><button data-value="pulsed">Pulsed</button><button data-value="auto">Auto</button></div>
+      <div id="paintSliders"></div>
+      <label class="inline" id="adjustBox"><input id="adaptive" type="checkbox"> Narrow near edges <small>Concept</small></label>
+      <p class="fine" id="rule"></p>
+    </div>
+    <div class="pane" id="motion" hidden>
+      <label for="preset">Repeatable motion</label>
+      <select id="preset"><option value="still">Steady guide</option><option value="easy">Relaxed wrist</option><option value="wild">Loose &amp; quick</option><option value="reach">Long reach</option><option value="custom" hidden>Custom</option></select>
+      <div id="motionSliders"></div>
+      <p id="motionNote" class="fine"></p>
+    </div>
+    <div class="pane" id="surface" hidden>
+      <label for="size">Practice area</label>
+      <select id="size"><option value="24,16">Test card · 24 × 16 in</option><option value="36,24">Panel · 36 × 24 in</option><option value="120,96">Mural · 10 × 8 ft</option><option value="1200,480">Facade · 100 × 40 ft</option><option value="custom">Custom</option></select>
+      <div class="pair"><label>Width (in)<input id="width" type="number" min="8" max="1200" step="any"></label><label>Height (in)<input id="height" type="number" min="8" max="1200" step="any"></label></div>
+      <p class="fine" id="sizeNote"></p>
+      <div id="surfaceSliders"></div>
+      <label for="surfaceType">Wall profile</label>
+      <select id="surfaceType"><option value="flat">Flat panel</option><option value="seam">Raised seam · ¼ in</option><option value="ripple">Wavy plaster · ±⅛ in</option></select>
+      <p id="pathNote" class="fine"></p>
+    </div>
+  </div>
+</aside>
+
+<section class="lower" id="notes">
+  <div class="oledwrap">
+    <canvas id="display" width="128" height="128" aria-label="Simulated 128 pixel grayscale grip display"></canvas>
+    <div><h2>On the grip</h2><p class="fine">Proposed OLED. The crosshair follows the projected tip. White shows paint, gray shows the remaining stencil.</p></div>
+  </div>
+  <div class="summary"><h2>Run notes</h2><p class="fine" id="brief"></p><button class="link" id="copyNotes">Copy run notes</button></div>
+</section>
+<footer><span>Browser model · Single-color study</span><button id="limits" class="link">Assumptions &amp; limits</button><a href="playground.html?study=reach">Long reach test ↗</a><a href="ideas.html#hand-guided-uv">Hardware references ↗</a></footer>
+</main>
+<dialog id="results" aria-labelledby="compareTitle">
+ <div class="dialogHead"><h2 id="compareTitle">Compare sweeps</h2><button class="close" aria-label="Close comparison"><svg class="icon"><use href="#ico-x"/></svg></button></div>
+ <div class="seg" id="comparisonMode" role="group" aria-label="Compare by"><button data-value="mounts" aria-pressed="true">Mounts</button><button data-value="heads">Applicators</button></div>
+ <p id="conditions" class="fine"></p>
+ <div id="cards"></div>
+ <p id="conclusion" role="status"></p>
+ <button id="saveTable" class="outline">Save comparison CSV</button>
+</dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+ <div class="dialogHead"><h2 id="infoTitle">How it works</h2><button class="close" aria-label="Close guide"><svg class="icon"><use href="#ico-x"/></svg></button></div>
+ <p>Paint one color at a time. Drag over the gray guide or focus the wall and use the arrow keys with Space. The first visit opens a partially swept example. Clear it to start empty.</p>
+<h3>Try the ball joint</h3>
+<p>Choose Motion → Long reach, then Compare → Mounts. All three methods follow the same handle path. On a flat surface, four wheels hold a fixed gap while the handle pivots. Choose Wall → Raised seam to watch the front and rear wheels climb at different times. The side view is schematic and shows one axis. Gap change is the largest departure from the chosen gap. The arm pivots freely until its joint limit. This model assumes contact and does not estimate wheel pressure, arm flex or carriage weight.</p>
+<h3>Artwork and controls</h3>
+<p>Drop a PNG, JPEG or WebP onto the panel. Your image stays in this tab and is centered without cropping. Changing artwork, threshold or wall dimensions clears paint. Changing a programmed setup starts a fresh route. Manual passes can mix patterns. Color changes recolor the whole study.</p>
+<p>Auto sweep travels in alternating rows across the full wall, even over empty areas. Finish skips playback. The speed multiplier changes only what you see. Copy setup shares controls, excluding uploaded images and paint. Save PNG exports only the painted panel.</p>
+<h3 id="assumptions">What the numbers mean</h3>
+<p>Fill counts target pixels that reach 0.65 relative coat units. Spill is the percentage of visibly marked pixels outside the target, using a lower threshold of 0.15 units on both sides. Painted area beyond the edge of the panel is excluded. Show misses &amp; spill highlights thin or bare targets in gold and overspray in orange.</p>
+<p>Round and fan shapes come from published widths. The model scales them linearly with the gap from reference distances of 8 inches for Paasche and 12 for airless. Fan thickness along travel is assumed to be one inch at reference. Spray is a tapered ellipse. Slower motion or extra passes build up the coat. Relative flow uses illustrative rates of 28, 84 and 140 square inches of unit coat per second for round, fan and airless. These values normalize the three heads at maximum width. They are not measured output rates.</p>
+<p>Spray starts from the delayed center position. At a boundary the whole spot lands, including outside the target. Pulsed mode uses 40% on-time. Auto uses pulses near edges and a continuous stream inside. The optional variable-width concept narrows at up to 6 inches per second and leaves row spacing unchanged. It assumes extra hardware.</p>
+<p>Four wheels use an assumed 6 inch wheelbase and 40° pivot limit. The modeled gimbal compensates up to 25° at a limited speed. Wrist motion varies tilt and gap. All mounts share sideways drift. Spray stops below a 2 inch gap or beyond 32° of tilt. The inkjet model paints a 54.1 mm strip of independently selected rows as the head moves horizontally. It assumes a 7 ± 1.5 mm gap and a 3° tilt limit. These are simulation settings only.</p>
+<p>Time includes full rows at constant speed plus the entered turn allowance. Spacing is reduced slightly to fit a whole number of rows. Estimates omit access, acceleration, registration between sections, wheel slip, paint supply, drying and UV curing. A 100-foot wall is a scale study. A wall from the homepage calculator starts as a solid fill. Fine-scale edge results depend on raster resolution. No hardware is connected.</p>
+<p><a href="ideas.html#hand-guided-uv">Head specifications</a> · <a href="software.html#tracking-checks">Single-station tracking tests</a></p>
+
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const min=Math.min, max=Math.max, pi=Math.PI, rad=pi/180;
+const clamp=(v,a,b)=>max(a,min(b,v));
+const fmt=(v,p=1)=>Number(v.toFixed(p)).toLocaleString('en-US',{maximumFractionDigits:p});
+const clock=t=>{
+  if(t<59.95)return fmt(t,1)+' s';
+  const n=Math.round(t);
+  return n>=3600?Math.floor(n/3600)+'h '+Math.floor(n%3600/60)+'m':Math.floor(n/60)+'m '+String(n%60).padStart(2,'0')+'s';
+};
+const heads={
+  round:{label:'Paasche round',width:2,min:.125,max:2,gap:8,rate:28,note:'A-AUAR-0 · Bench head. Listed round pattern ⅛–2 in.'},
+  fan:{label:'Paasche fan',width:6,min:2,max:6,gap:8,rate:84,note:'A-AUAF-0 · Alternate head. Listed fan 2–6 in.'},
+  airless:{label:'Graco airless',width:10,min:10,max:10,gap:12,rate:140,note:'515 · 10 in reference. Separate airless system.'},
+  uv:{label:'Ricoh UV',width:54.1/25.4,gap:7/25.4,note:'MH5420 · 54.1 mm strip. Ideal pixel rows with a modeled 7 mm gap.'}
+};
+const mounts={hand:'Freehand',wheels:'Four wheels',gimbal:'Gimbal'};
+const motions={
+  still:{speed:12,swing:0,bias:0,drift:0},easy:{speed:12,swing:7,bias:0,drift:.08},
+  wild:{speed:24,swing:21,bias:0,drift:.32},reach:{speed:9,swing:9,bias:24,drift:.14}
+};
+const inks={blue:[18,73,193],red:[215,58,24],green:[0,111,91],black:[25,29,37]};
+const defaults={head:'round',mount:'wheels',mode:'continuous',width:36,height:24,span:1.125,gap:8,hz:12,flow:100,
+  ...motions.easy,delay:12,angle:0,slew:110,overlap:35,turn:.25,surfaceType:'flat',adaptive:false,ink:'blue',art:'alpine'};
+const state={...defaults}, inkLimit=.65;
+const tooFine=(a,m)=>a.n*a.count>12000000 || a.swath*m.py<1.55;
+function headSetup(s,head){
+  const h=heads[head];
+  return {...s,head,gap:h.gap,span:h.width,adaptive:false};
+}
+function arc(s) {
+  const uv=s.head==='uv',factor=uv ? 1 : s.gap/heads[s.head].gap;
+  const swath=s.span*factor;
+  const count=1+max(0,Math.ceil((s.height-swath)/(swath*(1-s.overlap/100))-1e-9));
+  const step=count===1?0:(s.height-swath)/(count-1);
+  const row=s.width/s.speed, time=count*row+(count-1)*s.turn;
+  const xSize=uv?1:s.head==='round'?swath:factor;
+  const hz=uv?100:s.mode==='continuous'?160:max(160,s.hz*6);
+  const n=Math.ceil(max(64,row*hz,s.width*6/xSize));
+  return {count,step,row,swath,n,time,period:row+s.turn};
+}
+function ground(s,x){
+  if(s.surfaceType==='seam')return .25*Math.exp(-(((x-s.width*.57)/.55)**2));
+  if(s.surfaceType==='ripple')return .125*Math.sin(x*.98);
+  return 0;
+}
+function gait(s,x,y,t,servo,dt){
+  // A repeatable handle trace. The operator moves the carriage, never the wall.
+  const a=s.bias+s.swing*(.68*Math.sin(t*4)+.32*Math.cos(t*9));
+  const b=s.swing*(.6*Math.sin(t*3.1+.3)+.28*Math.sin(t*8.5));
+  const z=s.drift*(.7*Math.sin(t*5.4)+.3*Math.cos(t*13));
+  const rise=ground(s,x),uv=s.head==='uv';
+  let gap=s.gap-rise, yaw=a,pitch=b,stop='';
+  if(s.mount==='wheels'){
+    const left=ground(s,x-3),right=ground(s,x+3);
+    gap+=(left+right)/2;
+    yaw=Math.atan2(right-left,6)/rad; pitch=0;
+    if(Math.hypot(a-yaw,b)>40)stop='Joint limit';
+  }else{
+    gap+=s.swing*.038*Math.sin(t*3.15);
+    if(s.mount==='gimbal'){
+      const u=s.angle-a,v=-b;
+      const k=min(1,25/max(.001,Math.hypot(u,v)));
+      const dx=u*k-servo.x,dy=v*k-servo.y;
+      const move=min(1,s.slew*dt/max(.001,Math.hypot(dx,dy)));
+      servo.x+=dx*move;servo.y+=dy*move;
+      yaw+=servo.x;pitch+=servo.y;
+    }
+  }
+  if(gap<=0){stop='Surface contact';gap=0;}
+  if(!stop && (uv?Math.abs(gap*25.4-7)>1.5:gap<2))stop='Gap limit';
+  if(!stop && Math.hypot(yaw,pitch)>(uv?3:32))stop='Tilt limit';
+  const right=Math.tan(rad*yaw)*gap, down=Math.tan(rad*pitch)*gap;
+  const ratio=uv?1:max(.15,gap/heads[s.head].gap);
+  return {x:x+right,y:y+z+down,arm:a,gap,yaw,pitch,stop,ratio,
+    sy:s.span*ratio/Math.cos(pitch*rad),sx:(s.head==='round'?s.span:1)*ratio/Math.cos(yaw*rad)};
+}
+function onPaper(m,x,y) {
+  return x>=0 && x<m.w && y>=0 && y<m.h && m.mask[Math.floor(x*m.px)+Math.floor(y*m.py)*m.W];
+}
+function pattern(s,m,p,dt,servo) {
+  // Hypothetical variable pattern. A mechanism must move; no instant resizing.
+  if(!s.adaptive || !['round','fan'].includes(s.head))return;
+  const low=heads[s.head].min;
+  let want=low;
+  if(onPaper(m,p.x,p.y)){
+    for(let i=1;i<=6;i++){
+      const r=i*s.span*p.ratio/12;
+      if(!onPaper(m,p.x,p.y+r)||!onPaper(m,p.x,p.y-r))break;
+      if(s.head==='round'&&(!onPaper(m,p.x+r,p.y)||!onPaper(m,p.x-r,p.y)))break;
+      want=max(low,i*s.span/6);
+    }
+  }
+  servo.open+=clamp(want-servo.open,-dt*6,dt*6);
+  p.sy*=servo.open/s.span;
+  if(s.head==='round')p.sx*=servo.open/s.span;
+}
+function makeRun(s,m) {
+  const route=arc(s);
+  return {s:{...s},m,route,servo:{x:0,y:0,open:s.span},history:[],dose:new Float32Array(m.W*m.H),
+    hit:0,marked:0,outside:0,row:0,step:0,t:0,stopTime:0,travel:0,emission:0,maxAngle:0,maxGap:0,
+    done:false,pose:null,dirty:true,limit:tooFine(route,m)};
+}
+function deposit(r,i,d){
+  const prev=r.dose[i];
+  if(prev>=5 || d<=0)return;
+  const next=min(5,prev+d);
+  r.dose[i]=next;
+  const target=r.m.mask[i];
+  if(prev<inkLimit && next>=inkLimit && target)r.hit++;
+  if(prev<.15 && next>=.15){r.marked++;if(!target)r.outside++;}
+  r.dirty=true;
+}
+// Integrated on-time of a 40% duty pulse train. Playback frequency never sets the pulse clock.
+function pulsed(t,hz) {
+  const n=t*hz, k=Math.floor(n);
+  return (k*.4+min(.4,n-k))/hz;
+}
+function spray(r,p,cmd,t,dt){
+  const {s,m}=r;
+  if(!onPaper(m,cmd.x,cmd.y))return;
+  let on=dt;
+  if(s.mode!=='continuous'){
+    const edge=s.mode==='pulsed'||!onPaper(m,cmd.x,cmd.y+cmd.sy*.45)||!onPaper(m,cmd.x,cmd.y-cmd.sy*.45)
+      ||!onPaper(m,cmd.x+cmd.sx*.45,cmd.y)||!onPaper(m,cmd.x-cmd.sx*.45,cmd.y);
+    if(edge)on=pulsed(t,s.hz)-pulsed(t-dt,s.hz);
+  }
+  if(on<1e-8)return;
+  r.emission+=on;
+  const rx=p.sx*m.px*.5, ry=p.sy*m.py*.5;
+  const x=p.x*m.px-.5,y=p.y*m.py-.5;
+  // Unit-integral elliptical kernel, truncated at 1.22 radii. Dose scales with dwell time.
+  const gain=on*heads[s.head].rate*s.flow*.01*3.87/(p.sx*p.sy);
+  const left=max(0,Math.ceil(x-rx*1.22)),right=min(m.W-1,Math.floor(x+rx*1.22));
+  const top=max(0,Math.ceil(y-ry*1.22)),bottom=min(m.H-1,Math.floor(y+ry*1.22));
+  for(let v=top;v<=bottom;v++){
+    const dy=((v-y)/ry)**2;
+    for(let u=left;u<=right;u++){
+      const d=dy+((u-x)/rx)**2;
+      if(d<1.49)deposit(r,u+v*m.W,gain*Math.exp(-3*d));
+    }
+  }
+}
+function inkjet(r,p,cmd,last){
+  // Encoder travel spans a stripe of addressable rows. No paint builds up at rest.
+  const {m}=r;
+  if(!last||last.stop||Math.abs(p.x-last.x)<1e-8)return;
+  const left=max(0,Math.ceil(min(last.x,p.x)*m.px-.5)),right=min(m.W,Math.ceil(max(last.x,p.x)*m.px-.5));
+  const top=max(0,Math.ceil((p.y-p.sy*.5)*m.py-.5)),bottom=min(m.H,Math.ceil((p.y+p.sy*.5)*m.py-.5));
+  const dx=Math.round((cmd.x-p.x)*m.px),dy=Math.round((cmd.y-p.y)*m.py);
+  for(let u=left;u<right;u++)for(let v=top;v<bottom;v++){
+    if(u+dx>=0&&u+dx<m.W&&m.mask[u+dx+(v+dy)*m.W])deposit(r,u+v*m.W,1.4);
+  }
+}
+function tick(r,x,y,t,dt,enabled=true) {
+  const {s,m,servo}=r, last=r.pose;
+  const p=gait(s,x,y,t,servo,dt);
+  pattern(s,m,p,dt,servo);
+  r.maxAngle=max(r.maxAngle,Math.hypot(p.pitch,p.yaw));
+  r.maxGap=max(r.maxGap,Math.abs(p.gap-s.gap));
+  p.t=t;p.enabled=enabled;
+  const q=r.history,stamp=t-s.delay/1000;
+  q.push(p);
+  while(q.length>1 && q[1].t<=stamp)q.shift();
+  let cmd=q[0];
+  if(q.length>1 && cmd.t<=stamp){
+    const f=clamp((stamp-cmd.t)/(q[1].t-cmd.t||1),0,1);
+    cmd={...cmd,x:cmd.x+(q[1].x-cmd.x)*f,y:cmd.y+(q[1].y-cmd.y)*f};
+  }
+  if(p.stop)r.stopTime+=enabled?dt:0;
+  else if(cmd.enabled && !cmd.stop && cmd.t<=stamp+1e-8){
+    if(s.head==='uv'){if(enabled)inkjet(r,p,cmd,last);}
+    else spray(r,p,cmd,t,dt);
+  }
+  r.pose=p;r.t=t;
+}
+// Run the same deterministic path at all replay speeds, including fast finish.
+function advance(r,until,budget=12){
+  const {s,route:a}=r;
+  const end=performance.now()+budget;
+  let work=0;
+  while(!r.done){
+    const start=r.row*a.period,forward=r.row%2===0;
+    const y=a.count===1?s.height/2:a.swath/2+r.row*a.step;
+    const dt=a.row/a.n;
+    if(r.turning){
+      // Traverse the short side at the end of each row with the command released.
+      const k=max(1,Math.ceil(s.turn*160)), next=start-s.turn+(r.turning/k)*s.turn;
+      if(next>until+1e-8)return;
+      tick(r,forward?0:s.width,y-a.step*(1-r.turning/k),next,s.turn/k,false);
+      r.turning=r.turning===k?0:r.turning+1;
+      continue;
+    }
+    if(r.step===0 && !r.begun){
+      if(start>until)return;
+      if(!r.row)gait(s,0,y,0,r.servo,1);
+      tick(r,forward?0:s.width,y,start,0);
+      r.begun=true;
+    }
+    const t=start+(r.step+1)*dt;
+    if(t>until+1e-8)return;
+    r.step++;
+    const x=s.width*r.step/a.n;
+    tick(r,forward?x:s.width-x,y,t,dt);
+    r.travel=s.width*(r.row+r.step/a.n);
+    if(r.step===a.n){
+      r.step=0;r.row++;r.turning=1;r.begun=false;
+      if(r.row===a.count){r.done=true;r.t=a.time;return;}
+    }
+    if((++work&63)===0 && performance.now()>=end)return;
+  }
+}
+const fill=r=>100*r.hit/Math.max(1,r.m.area);
+const spill=r=>100*r.outside/Math.max(1,r.marked);
+
+const artData={alpine:'PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+CiAgPGcgZmlsbD0iIzAwMCIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgIDxwYXRoIGQ9Ik0yOTkgNjlBODkgODkgMCAwIDEgNDY2IDEwOUw0MzAgNjUgMzk1IDEyMSAzNzggMTI4IDM2NSAxNDggMzQzIDEyMSAzMjggMTEzWiIvPgogICAgPHBhdGggZD0iTTE0MiAyODBMMTMwIDI1NyAxNjAgMjYwIDEyNiAyMDggMTQ2IDIxMSAxMjMgMTc3IDE1MyAxNDUgMTY2IDE0MyAxODYgMTE1IDIwMiAxMDkgMjQzIDQ4IDI3MCA3OSAyODUgODEgMzE2IDEyOSAzMzMgMTM3IDM3MyAxODggMzk2IDE5NyA0MzQgMjM1IDQwNCAxODMgMzc3IDE2NyAzOTAgMTQ2IDQwNiAxMzkgNDMwIDk3IDQ2MiAxNDAgNDc4IDE0NSA0OTIgMTY1IDQ2OCAyMDEgNDg3IDE5OSA0NTMgMjQ3IDQ4MCAyNDQgNDU5IDI4MEgyNzZMMzE0IDI0NCAyNzAgMjUxIDI5NSAyMzAgMjU5IDI0MCAyMDkgMjgwWgogICAgICBNMTQ3IDE5NkwxOTggMTI5IDIxNCAxMjMgMjQzIDc2IDI2MyA5OCAyNzYgMTAxIDMxMCAxNTQgMjc0IDEzMSAyODMgMTU4IDI0OSAxMzEgMjM3IDE4NCAyMjYgMTU2IDE4NyAyMDUgMjA1IDE1N1oKICAgICAgTTI3MCAxNjRMMzA4IDE3NyAzMTYgMTY0IDM2NSAyMjIgMzIzIDE5NSAzMTggMjE5WgogICAgICBNMzk5IDE2NEw0MTcgMTUzIDQzMiAxMjUgNDUxIDE1MSA0NjIgMTU0IDQ3MSAxNzQgNDQ3IDE2NSA0NTUgMTk4IDQzMSAxNjkgNDE4IDE4M1oKICAgICAgTTE1OCAyMjdMMjI1IDE5NCAxOTYgMjIyIDIyMiAyMTggMTc0IDI1MFoiLz4KICAgIDxwYXRoIGQ9Ik0xOSAyODBRMzUgMjYxIDQ0IDIzOEwyMSAyNDJRNDIgMjE3IDUzIDE5MEwzNCAxOTVRNTAgMTczIDU4IDE1NEw0NCAxNThRNjMgMTI3IDc1IDg5UTg3IDEyNyAxMDYgMTU4TDkyIDE1NFExMDAgMTczIDExNiAxOTVMOTcgMTkwUTEwOCAyMTcgMTI5IDI0MkwxMDYgMjM4UTExNSAyNjEgMTMxIDI4MFoiLz4KICAgIDxwYXRoIGQ9Ik00NzggMjgwUTQ5NyAyNTEgNTA1IDIyNUw0ODIgMjI5UTUwNiAxOTkgNTE3IDE3N0w1MDIgMTgxUTUyMSAxNDkgNTMxIDExM1E1NDEgMTQ5IDU2MCAxODFMNTQ1IDE3N1E1NTYgMTk5IDU4MCAyMjlMNTU3IDIyNVE1NjUgMjUxIDU4NCAyODBaIi8+CiAgICA8cGF0aCBkPSJNMzYgMjk2SDI3MkwyNDYgMzEySDkxUTY3IDMxMiAzNiAyOTZaTTMwNSAyOTZINTY1UTUzOSAzMTIgNTEzIDMxMkgyODJaTTc4IDMyNUgxOTRMMTcxIDM0MEgxMzNRMTA3IDM0MCA3OCAzMjVaTTIyNyAzMjVINTEwUTQ3OCAzNDAgNDUwIDM0MEgyMDJaTTE1MSAzNTJIMzU4TDMzNSAzNjZIMjA5UTE3OCAzNjYgMTUxIDM1MlpNMzk1IDM1Mkg0NTBRNDIwIDM2NiAzOTkgMzY2SDM3M1pNMjM2IDM3NkgzNjRRMzAwIDM5OCAyMzYgMzc2WiIvPgogIDwvZz4KPC9zdmc+Cg==',bird:'PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+CiAgPGcgZmlsbD0iIzEzNGNjNiIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgIDxwYXRoIGQ9Ik0yMjIgMTI2QzIzMSA5MCAyMTkgNTIgMTkwIDE4IDIzNiAyOCAyNTcgNjkgMjY1IDEwOAogICAgICAyNjYgNzggMjUxIDQ2IDIzNCAyNiAyNjggMzcgMjgzIDgzIDI3OSAxMTYKICAgICAgMjg3IDkzIDI4MCA2MCAyNzIgNDUgMjk4IDU5IDI5NiA5MSAyOTEgMTExCiAgICAgIDMwMSA5OSAzMDEgODAgMzAwIDY1UTMxMiA3MiAzMTIgOTVDMjkxIDExMCAyNzkgMTMyIDI1NSAxNDVRMjM4IDEzMiAyMjIgMTI2WgogICAgICBNMjE1IDQxUTI0OCA3MiAyNDMgMTE3QzIzOCA4NiAyMzQgNjggMjE1IDQxWgogICAgICBNMjUwIDExMVEyNTYgMTE5IDI1MyAxMzJRMjQ2IDEyMyAyNTAgMTExWiIvPgogICAgPHBhdGggZD0iTTM0NSAyNjBDNDEwIDI4NyA0NzQgMzAyIDU1MyAzMDUKICAgICAgNTQyIDMyNyA0NjggMzE2IDQxMyAzMDVRNDY0IDMyOCA1MzcgMzM0CiAgICAgIEM1MjIgMzUyIDQ1MyAzMzIgMzkwIDMwN1E0NDQgMzM4IDUwNyAzNTcKICAgICAgQzQ4OCAzNzAgNDMyIDM0NiAzNzggMzE1UTQyMSAzNDcgNDcyIDM3NAogICAgICBDNDUyIDM4NyA0MDQgMzUzIDM2NCAzMjVRMzg4IDM1MCA0MjYgMzgyCiAgICAgIEM0MDAgMzgyIDM3NCAzNTUgMzM2IDMwM1EzMjQgMjg3IDMwNiAyODVMMzMyIDI3NFoKICAgICAgTTM3MCAyODBRNDQxIDMwNyA1MTEgMzA5UTQ0MiAzMTMgMzcwIDI4MFoKICAgICAgTTM1MSAyODZRMzczIDI5MCAzOTAgMzAyUTM2OSAyOTkgMzUxIDI4NloKICAgICAgTTM1NiAyOThRMzg3IDMzMSA0NDYgMzY1UTM4OSAzNDEgMzU2IDI5OFoiLz4KICAgIDxwYXRoIGQ9Ik0yNSAyMDdDNjggMTg4IDExMiAxNzUgMTUzIDE2NAogICAgICAxNzAgMTI2IDIwNSAxMTYgMjQwIDE0NFEyNTMgMTU0IDI2NyAxNTkKICAgICAgTDI4NyAyMDMgMzMxIDIyMVEzNDkgMjUxIDM3OCAyNzMKICAgICAgQzM1MCAyODIgMzA4IDI5NSAyNjcgMjc4CiAgICAgIDIyNyAyNjEgMjEzIDIzOSAxOTkgMjE5CiAgICAgIDE4MiAxOTYgMTYxIDE5NCAxNTEgMTc4CiAgICAgIFE5MSAxODggMjYgMjEwWgogICAgICBNMTU4IDE2OVExODIgMTMyIDIyNCAxNDYKICAgICAgQzIwNSAxNDUgMTg0IDE1MyAxNzYgMTY3UTE2OSAxNjggMTU4IDE2OVoKICAgICAgTTE4NCAxNzRDMTc2IDE1OSAyMDIgMTQyIDIxMiAxNjAKICAgICAgMjE3IDE3MSAyMDggMTgyIDE5NSAxODFRMTg3IDE4MSAxODQgMTc0WgogICAgICBNMjE2IDE2MVEyMzQgMTU1IDI1NSAxNjVMMjMxIDE2NVEyMzggMTY3IDI0NCAxNzBRMjI3IDE3MiAyMTYgMTYxWgogICAgICBNMTY3IDE3OFExOTggMTkxIDIzNiAxNzRRMjI1IDE4NiAyMDUgMTkwTDIxOCAxOTNRMTk1IDE5NiAxNjcgMTc4WgogICAgICBNMTk2IDIwMVEyMjUgMjE4IDI0OSAyNTFRMjE4IDIzMiAxOTYgMjAxWgogICAgICBNMjIyIDE5OVEyMjggMjA2IDIzNyAyMDVRMjI2IDIxOCAyMjIgMTk5WgogICAgICBNMjM1IDE5MVEyNDQgMTk4IDI1MSAxOTZRMjQxIDIxMCAyMzUgMTkxWgogICAgICBNMjQwIDIxNFEyNDggMjE5IDI1NiAyMTZRMjQ4IDIzMiAyNDAgMjE0WgogICAgICBNMjU2IDIwM1EyNjIgMjA4IDI3MCAyMDVRMjYxIDIxOSAyNTYgMjAzWgogICAgICBNMjU2IDIzMVEyNjYgMjM2IDI3MyAyMzJRMjY3IDI0NiAyNTYgMjMxWgogICAgICBNMjcxIDIxOFEyODAgMjI0IDI4NiAyMjBRMjgwIDIzMyAyNzEgMjE4WgogICAgICBNMjUxIDI2MVEyODQgMjczIDMxNSAyNzdRMjkwIDI4NSAyNTEgMjYxWgogICAgICBNMjc1IDI0OVEzMDEgMjYxIDMzNSAyNjZRMzA2IDI3MSAyNzUgMjQ5WiIvPgogICAgPHBhdGggZD0iTTE4OSAxNjdhOS40IDkuNCAwIDEgMCAxOC44IDBhOS40IDkuNCAwIDEgMC0xOC44IDBaCiAgICAgIE0xOTIgMTY0YTIuOCAyLjggMCAxIDAgNS42IDBhMi44IDIuOCAwIDEgMC01LjYgMFoiLz4KICAgIDxwYXRoIGQ9Ik0yMzkgMTcyQzI3MyAxNTMgMjg3IDEzMyAzMTIgMTEwCiAgICAgIDM1MSA3NCAzOTIgNjUgNDM4IDU5IDQ4NSA1MyA1MjkgMzggNTc0IDE5CiAgICAgIDU0NiA2MSA1MDcgNzYgNDQ4IDg1IDQxMCA5MCAzNzYgMTAyIDM1MiAxMTkKICAgICAgNDA0IDk0IDQ5MyA5OSA1NjUgNjIKICAgICAgNTM4IDEwMyA0NzIgMTExIDQyNyAxMTQKICAgICAgMzkzIDExNiAzNjkgMTIzIDM0NyAxMzUKICAgICAgNDAwIDExNyA0ODMgMTMwIDU0MSAxMDAKICAgICAgNTE4IDEzNiA0NTMgMTQ0IDQwOCAxNDIKICAgICAgMzczIDE0MSAzNTUgMTQ1IDMzNiAxNTMKICAgICAgMzkwIDE0MyA0NTAgMTYwIDUxMCAxMzUKICAgICAgNDcyIDE4MCAzODMgMTY3IDM1OCAxNjdRMzQ0IDE2NyAzMzEgMTcxCiAgICAgIEMzNzQgMTcwIDQyNSAxODcgNDc3IDE2OAogICAgICA0NDYgMjA5IDM2NCAxODUgMzM5IDE4NgogICAgICAzNjEgMTk1IDQwNCAyMDcgNDM5IDE5OAogICAgICA0MTYgMjI5IDM1NiAyMDcgMzMzIDIwNVEzNzEgMjI4IDQwMiAyMjEKICAgICAgQzM5MSAyNDIgMzQ4IDIzNCAzMjIgMjIyUTMzOCAyNDAgMzY1IDI0MwogICAgICBDMzQ0IDI1OCAzMDQgMjM5IDI4NiAyMTkKICAgICAgMjcyIDIwNSAyNjUgMTg2IDIzOSAxNzJaCiAgICAgIE0yNzkgMTcwUTMwMCAxNDQgMzQ3IDEyMwogICAgICBDMzIxIDEzOSAzMDcgMTQ4IDI5MiAxNzNRMjg2IDE3OSAyNzkgMTcwWgogICAgICBNMjc0IDE1N0MzMTggMTA4IDM0NyA3OCA0MzkgNjhRMzQ4IDg5IDI5MSAxNTRRMjgxIDE2MSAyNzQgMTU3WgogICAgICBNNDM0IDgwUTUxMSA1OCA1NTIgMzhRNTE3IDY2IDQzNCA4MFoKICAgICAgTTQxOCAxMDlRNDk3IDk4IDUzOCA4MVE1MDMgMTA1IDQxOCAxMDlaCiAgICAgIE00MTAgMTM3UTQ3MiAxMzQgNTE2IDExN1E0OTAgMTM4IDQxMCAxMzdaCiAgICAgIE0zOTggMTU3UTQ0NSAxNjAgNDg1IDE0OFE0NTkgMTY0IDM5OCAxNTdaCiAgICAgIE0zMDAgMTc4UTMxNCAxNTMgMzM4IDE0M1EzMjUgMTU2IDMxNyAxNzhRMzA5IDE4NyAzMDAgMTc4WgogICAgICBNMzE5IDE5M1EzMTkgMTc1IDMzMSAxNjNRMzI4IDE3NyAzMzIgMTkwUTMzMCAyMDEgMzE5IDE5M1oKICAgICAgTTI5MiAxODlRMzA5IDE5NCAzMTggMjExUTMwMCAyMDcgMjkyIDE4OVoiLz4KICA8L2c+Cjwvc3ZnPgo='},images={};
+const wall=$('wall'),cs=wall.getContext('2d',{alpha:false}),dc=$('display').getContext('2d');
+let run,mask,image,aim={x:0,y:0},playing=false,finishing=false,manual=false,contact=null,sample=false;
+let lastFrame=0, requested=0, toastTimer, queryValid=true, ready=false;
+function notify(msg){
+  $('toast').hidden=false;$('toast').textContent=msg;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3600);
+}
+function maskFor(s) {
+  const w=s.width,h=s.height;
+  const scale=max(w,h)>900?1800:max(w,h)>360?1440:960;
+  const W=Math.round(scale*w/max(w,h)),H=Math.round(scale*h/max(w,h));
+  const buf=document.createElement('canvas');
+  buf.width=W;buf.height=H;
+  const c=buf.getContext('2d',{willReadFrequently:true});
+  c.fillStyle='white';c.fillRect(0,0,W,H);
+  c.fillStyle='black';
+  if(s.art==='solid')c.fillRect(0,0,W,H);
+  else if(s.art==='letter'){
+    c.textBaseline='middle';c.textAlign='center';
+    c.font='900 '+min(H*.82,W*.45)+'px Arial, sans-serif';
+    c.fillText('ART',W/2,H*.53,W*.91);
+  }else if(s.art==='test'){
+    for(let k=0;k<5;k++)c.fillRect(W*(.07+.17*k),H*.12,W*(.016+.032*k),H*.76);
+  }else{
+    const img=images[s.art];
+    const z=min(W/img.naturalWidth,H/img.naturalHeight)*.94;
+    const iw=z*img.naturalWidth, ih=z*img.naturalHeight;
+    c.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih);
+  }
+  const data=c.getImageData(0,0,W,H).data,mask=new Uint8Array(W*H),texture=new Uint8Array(W*H);
+  let area=0;
+  let seed=719;
+  for(let i=0;i<mask.length;i++){
+    const light=data[4*i]*.299+data[4*i+1]*.587+data[4*i+2]*.114;
+    const on=s.art==='custom'?((light<Number($('threshold').value))!==$('invert').checked):light<180;
+    if(on){mask[i]=1;area++;}
+    seed=Math.imul(seed,1664525)+1013904223>>>0;
+    texture[i]=seed>>>24;
+  }
+  return {w,h,W,H,mask,area,texture,px:W/w,py:H/h};
+}
+function raster(r,buf,guide,inspect){
+  const {m,dose,s}=r, ink=inks[s.ink], data=buf.data;
+  for(let i=0;i<m.mask.length;i++){
+    const v=dose[i], target=m.mask[i], k=i*4;
+    const noise=m.texture[i]/255-.5;
+    {
+      const l=guide&&target?188:242,grain=noise*11;
+      const g=v>0?1-Math.exp(-1.8*v*max(.02,1+noise*1.45)):0;
+      const edge=inspect && v>=.15 && !target, missed=inspect && target && v<inkLimit;
+      data[k]=edge?243:missed?248:(l+grain)*(1-g)+(ink[0]+grain)*g;
+      data[k+1]=edge?78:missed?199:(l+(target?6:-1)+grain)*(1-g)+(ink[1]+grain)*g;
+      data[k+2]=edge?34:missed?87:(l+(target?8:-6)+grain)*(1-g)+(ink[2]+grain)*g;
+    }
+    data[k+3]=255;
+  }
+}
+
+function rig(p){
+  const wheel=state.mount==='wheels',active=state.mount==='gimbal',uv=state.head==='uv';
+  const x=clamp(290-68-(uv?max(9,p.gap*74):p.gap*8),80,213);
+  // Vary the frame length while the wheel rims stay in contact with the wall.
+  const frameLength=280-x;
+  $('bars').setAttribute('d','M24 0V-42H'+frameLength+'M24 0V42H'+frameLength);
+  $('near').setAttribute('x',frameLength);$('far').setAttribute('x',frameLength);
+  const y=64;
+  const hit=clamp(y+Math.tan(p.yaw*rad)*(290-x),3,124);
+  const beamX=x+68*Math.cos(p.yaw*rad),beamY=y+68*Math.sin(p.yaw*rad);
+  const half=clamp(p.sx*4,2,32);
+  $('carriage').style.display=wheel?'':'none';$('servo').style.display=active?'':'none';
+  $('handle').setAttribute('transform','translate('+x+' 64) rotate('+p.arm+')');
+  $('nozzle').setAttribute('transform','translate('+x+' 64) rotate('+p.yaw+')');
+  $('beam').setAttribute('d',uv?'M'+beamX+' '+(beamY-3)+'L290 '+(hit-3)+'v6L'+beamX+' '+(beamY+3)+'Z':
+    'M'+beamX+' '+beamY+'L290 '+(hit-half)+'V'+(hit+half)+'Z');
+  $('beam').style.opacity=p.stop?0:.86;
+  $('axis').setAttribute('d','M'+beamX+' '+beamY+'L290 '+hit);
+  $('hit').setAttribute('cy',hit);
+  $('tipGap').textContent=fmt(p.gap*25.4)+' mm gap';
+  $('tipAngle').textContent=fmt(Math.hypot(p.pitch,p.yaw))+'° tilt';
+  $('spot').textContent=fmt(p.sy,2)+'″ wide';
+}
+function reticle(p){
+  const m=run.m, ptr=$('pointer');
+  ptr.style.left=100*clamp(p.x/m.w,0,1)+'%';
+  ptr.style.top=100*clamp(p.y/m.h,0,1)+'%';
+  ptr.style.width=100*min(1,p.sx/m.w)+'%';
+  ptr.style.height=100*min(1,p.sy/m.h)+'%';
+  ptr.classList.toggle('uv',state.head==='uv');
+  wall.style.cursor=run.limit||p.stop||playing||run.done?'crosshair':'none';
+  ptr.hidden=run.limit || !!p.stop || p.x<0 || p.x>m.w || p.y<0 || p.y>m.h || finishing || run.done;
+}
+const mini=dc.createImageData(126,84);
+function oled(p,cov){
+  const m=run.m;
+  const k=min(126/m.W,84/m.H),w=m.W*k,h=m.H*k;
+  const left=(126-w)/2,top=(84-h)/2;
+  for(let y=0;y<84;y++)for(let x=0;x<126;x++){
+    const i=Math.floor((y-top)/k)*m.W+Math.floor((x-left)/k),j=(x+y*126)*4;
+    const gray=x<left||x>=left+w||y<top||y>=top+h?0:run.dose[i]>=inkLimit?255:m.mask[i]?96:run.dose[i]>=.15?176:12;
+    mini.data[j]=mini.data[j+1]=mini.data[j+2]=gray;mini.data[j+3]=255;
+  }
+  dc.fillStyle='black';dc.fillRect(0,0,128,128);
+  dc.putImageData(mini,1,21);
+  dc.fillStyle='white';dc.font='bold 11px monospace';
+  dc.fillText('X'+fmt(p.x)+' Y'+fmt(m.h-p.y),3,14,122);
+  dc.fillText(p.stop?'HOLD':playing?'AUTO':manual?'MANUAL':'IDLE',4,121);
+  dc.textAlign='right';dc.fillText(cov,124,121);dc.textAlign='left';
+  dc.globalCompositeOperation='difference';
+  const x=Math.round(1+left+p.x/m.w*w),y=Math.round(21+top+p.y/m.h*h);
+  dc.fillRect(x-5,y,11,1);dc.fillRect(x,y-5,1,11);
+  dc.globalCompositeOperation='source-over';
+}
+function resize(){
+  if(!run)return;
+  const parent=$('stage'), sheet=$('easel'), {W,H}=run.m;
+  const z=min((parent.clientWidth-65)/W,(parent.clientHeight-59)/H);
+  sheet.style.width=W*z+'px';sheet.style.height=H*z+'px';
+  $('measureY').style.width=H*z+'px';
+}
+function status(){
+  if(!run.m.area)return 'Empty target';
+  if(run.limit)return 'Scale limit';
+  if(finishing)return 'Finishing…';
+  if(run.done)return 'Sweep complete';
+  if(sample)return 'Sample · paused';
+  if(run.pose?.stop&&(playing||contact!==null))return run.pose.stop;
+  if(playing)return 'Auto sweep';
+  if(contact!==null)return onPaper(mask,run.pose?.x??0,run.pose?.y??0)?'On target':'Off target';
+  if(manual)return 'Manual pass';
+  if(run.t)return 'Paused';
+  return 'Ready to paint';
+}
+function draw(force=false){
+  if(!run)return;
+  const r=run,s=r.s;
+  const p=r.pose||gait(s,aim.x,aim.y,0,{x:0,y:0},1);
+  if(r.dirty||force){
+    raster(r,image,$('guide').getAttribute('aria-pressed')==='true',$('heat').checked);
+    cs.putImageData(image,0,0);
+    r.dirty=false;
+  }
+  const cov=fmt(fill(r))+'%',current=status();
+  $('filled').textContent=cov;$('spill').textContent=fmt(spill(r))+'%';
+  $('rows').textContent=manual?'Manual':fmt(r.row,0)+' / '+fmt(r.route.count,0);
+  $('elapsed').textContent=clock(r.t);$('estimate').textContent=clock(r.route.time);
+  $('progress').value=manual?0:clamp(r.t/r.route.time,0,1);
+  $('where').textContent='X '+fmt(p.x)+'″  Y '+fmt(r.m.h-p.y)+'″';
+  if($('liveState').textContent!==current)$('liveState').textContent=current;
+  $('liveState').classList.toggle('warn',!!p.stop||r.limit||!r.m.area);
+  rig(p);reticle(p);oled(p,cov);
+}
+function instructions(){
+  const r=run, help=$('hint');
+  const paused=r.t>0&&!manual&&!r.done;
+  let msg='Drag or use arrows + Space to paint. Automatic sweeps start on a clean wall.';
+  if(!r.m.area)msg='No dark areas found. Adjust threshold, invert the image or try a different stencil.';
+  else if(r.limit)msg='This route exceeds preview resolution. Row count and time still apply. Choose a smaller area or wider pattern.';
+  else if(finishing)msg='Computing the rest of this sweep. You can pause at any time.';
+  else if(sample)msg='Partial example. Resume the sweep, drag to add paint, or clear to start fresh.';
+  else if(r.done)msg='Complete · '+fmt(r.travel/12)+' ft of travel across the wall. Peak tilt '+fmt(r.maxAngle)+'°. Blocked for '+fmt(r.stopTime,2)+' s.';
+  else if(playing)msg='Same path at any playback speed. The simulated clock includes turns between rows.';
+  else if(manual)msg=r.marked&&r.hit===0?'Thin pass. Slow down or retrace the mark to build coverage.':'Manual painting. Auto sweep starts a fresh coat. Save to keep this result.';
+  else if(paused)msg='Paused. Resume the route or drag to continue by hand.';
+  if(r.route.swath*r.m.py<4&&!r.limit)msg+=' Coarse view. Use a smaller wall to judge edges.';
+  if($('heat').checked)msg='Gold shows missed targets. Orange shows spill. '+msg;
+  help.textContent=msg;
+  $('run').querySelector('span').textContent=playing?'Pause':paused?'Resume sweep':r.done?'Run again':'Auto sweep';
+  $('run').querySelector('use').setAttribute('href',playing?'#ico-pause':'#ico-play');
+  $('run').disabled=r.limit||!r.m.area;
+  $('finish').disabled=r.limit||r.done||finishing||!r.m.area;
+  $('compare').disabled=!r.m.area;
+  notes();
+}
+function notes(){
+  const r=run,s=r.s;
+  const desc=s.head==='uv'?'encoder travel':s.mode==='pulsed'?s.hz+' Hz pulses':s.mode==='auto'?'auto flow, '+s.hz+' Hz at edges':'continuous flow';
+  $('brief').textContent='Try '+mounts[s.mount].toLowerCase()+' with the '+heads[s.head].label+' on a '+fmt(s.width,2)+' × '+fmt(s.height,2)+' in '+$('art').selectedOptions[0].textContent.toLowerCase()+' stencil. Use '+desc+', '+fmt(s.speed)+' in/s and '+s.overlap+'% overlap. Allow '+s.delay+' ms of lag. Compare missed edges and spill across mounts.';
+}
+
+
+const controls={
+  paint:[
+    ['span','Pattern at reference gap',.125,2,.125,'″'],['hz','Pulse rate',4,60,1,' Hz'],['flow','Relative flow',25,200,5,'%']
+  ],
+  motion:[
+    ['speed','Sweep speed',2,40,1,' in/s'],['swing','Wrist motion',0,25,1,'°'],['bias','Handle angle',-35,35,1,'°'],['drift','Sideways drift',0,.75,.01,'″'],
+    ['gap','Working gap',4,16,.25,'″'],['delay','Trigger lag',0,100,1,' ms'],['angle','Gimbal aim',-15,15,1,'°'],['slew','Gimbal speed',20,240,5,'°/s']
+  ],
+  surface:[
+    ['overlap','Row overlap',0,75,1,'%'],['turn','Turn time',.1,2,.05,' s']
+  ]
+};
+let motion='easy', frame=0, lastManual=null;
+const settings=Object.values(controls).flat();
+for(const [name,items] of Object.entries(controls)){
+  for(const [key,label,lo,hi,step,unit] of items){
+    const line=document.createElement('div');
+    line.className='range';
+    line.innerHTML='<label for="'+key+'">'+label+'<output id="'+key+'Val" for="'+key+'"></output></label><input type="range" id="'+key+'" min="'+lo+'" max="'+hi+'" step="'+step+'">';
+    $(name+'Sliders').append(line);
+    $(key).oninput=()=>{
+      state[key]=Number($(key).value);
+      if(['swing','bias','drift','speed'].includes(key))motion='custom';
+      changeSetup();
+    };
+  }
+}
+function segmented(id,selected){
+  for(const btn of $(id).children)btn.setAttribute('aria-pressed',String(btn.dataset.value===selected));
+}
+function buttons(id,fn){
+  for(const b of $(id).children)b.onclick=()=>fn(b.dataset.value);
+}
+buttons('tabs',value=>{
+  segmented('tabs',value);
+  for(const id of ['paint','motion','surface'])$(id).hidden=id!==value;
+});
+buttons('mount',value=>{state.mount=value;changeSetup()});
+buttons('modes',value=>{state.mode=value;changeSetup()});
+function sync(){
+  const s=state, h=heads[s.head],uv=s.head==='uv', adjustable=['round','fan'].includes(s.head);
+  for(const key of ['head','ink','art','width','height','surfaceType'])$(key).value=s[key];
+  $('preset').value=motion;
+  $('adaptive').checked=s.adaptive;
+  $('adjustBox').hidden=!adjustable;
+  $('modes').hidden=uv;
+  $('size').value=Array.from($('size').options).some(o=>o.value===s.width+','+s.height)?s.width+','+s.height:'custom';
+  $('headNote').textContent=h.note;
+  $('span').min=h.min||0;$('span').max=h.max||10;
+  $('span').step=s.head==='round'?.125:.25;
+  $('importOptions').hidden=s.art!=='custom';
+  segmented('mount',s.mount);segmented('modes',s.mode);
+  $('mountNote').textContent={
+    wheels:'The handle pivots at a ball joint. Wheels set the gap and angle. Sideways drift still moves the stripe.',
+    hand:'Both wrist angle and hand distance shift the paint. The crosshair shows where the nozzle points.',
+    gimbal:'Two simulated axes correct wrist tilt within ±25°. The operator still controls the distance.'
+  }[s.mount];
+  $('rule').textContent=uv?'Ink follows horizontal travel. Rows fire separately. A bad gap or tilt pauses the strip.':
+    s.adaptive?'Hypothetical width control narrows at edges. A narrower stripe can leave gaps between planned rows.':
+    s.mode==='continuous'?'Paint flows while the center is on target. The full spot can spill over an edge.':
+    'At this sweep speed, pulse centers are '+fmt(s.speed/s.hz,2)+'″ apart. '+(s.mode==='auto'?'Solid areas use continuous flow.':'Modeled 40% duty cycle.');
+  $('motionNote').textContent=uv?'UV uses a 7 mm nominal gap. The modeled tolerance is ±1.5 mm and 3° of tilt.':
+    'Move a control to see the head respond. Wheels allow 40° of handle travel. Trigger lag shifts paint by '+fmt(s.delay*s.speed*.0254)+' mm at the selected speed.';
+  $('sizeNote').textContent='Use 8–1,200 in per side, up to 6 : 1. Resizing clears the panel.';
+  const a=arc(s);
+  $('pathNote').textContent=fmt(a.count,0)+' rows · '+fmt(a.count*s.width/12)+' ft at '+s.speed+' in/s. Change speed under Motion. Turns include moving to the next row.';
+  const hidden={span:!adjustable,flow:uv,hz:uv||s.mode==='continuous',gap:uv,angle:s.mount!=='gimbal',slew:s.mount!=='gimbal'};
+  for(const [key,label,lo,hi,step,unit] of settings){
+    $(key).parentNode.hidden=!!hidden[key];
+    $(key).value=s[key];$(key+'Val').textContent=fmt(s[key],3)+unit;
+  }
+  document.documentElement.style.setProperty('--swatch','rgb('+inks[s.ink].join(',')+')');
+}
+function stop(){
+  cancelAnimationFrame(frame);
+  playing=finishing=false;
+  contact=null;
+}
+function reset(rebuild=false,example=false) {
+  stop();manual=false;sample=false;
+  if(rebuild||!mask){
+    mask=maskFor(state);
+    wall.width=mask.W;wall.height=mask.H;
+    image=cs.createImageData(mask.W,mask.H);
+    aim={x:mask.w*.52,y:mask.h*.52};
+    $('measureX').textContent=fmt(mask.w,2)+'″';
+    $('measureY').textContent=fmt(mask.h,2)+'″';
+  }
+  run=makeRun(state,mask);
+  if(example&&!run.limit&&run.route.count*run.route.n<26000&&mask.W*mask.H<900000){
+    sample=true;
+    advance(run,run.route.time*.44,350);
+  }
+  resize();sync();instructions();draw(true);
+}
+function changeSetup(rebuild=false){
+  if(!ready)return;
+  // Keep a real manual coat for mixing widths. A programmed path always has one configuration.
+  if(manual&&!rebuild){
+    stop();run.s={...state};run.route=arc(state);
+    run.limit=tooFine(run.route,mask);
+    run.servo={x:0,y:0,open:state.span};run.pose=null;sync();instructions();draw(true);
+  }else reset(rebuild,sample&&!rebuild);
+}
+$('head').onchange=()=>{Object.assign(state,headSetup(state,$('head').value));changeSetup()};
+$('adaptive').onchange=()=>{state.adaptive=$('adaptive').checked;changeSetup()};
+$('preset').onchange=()=>{motion=$('preset').value;Object.assign(state,motions[motion]);changeSetup()};
+$('surfaceType').onchange=()=>{state.surfaceType=$('surfaceType').value;changeSetup()};
+$('ink').onchange=()=>{
+  state.ink=$('ink').value;run.s.ink=state.ink;sync();draw(true);
+};
+$('size').onchange=()=>{
+  if($('size').value==='custom'){$('width').focus();$('width').select();return;}
+  [state.width,state.height]=$('size').value.split(',').map(Number);
+  changeSetup(true);
+};
+function fits(w,h){
+  return [w,h].every(n=>Number.isFinite(n)&&n>=8&&n<=1200)&&max(w,h)<=min(w,h)*6+.0001;
+}
+for(const key of ['width','height'])$(key).onchange=()=>{
+  const w=$('width').valueAsNumber,h=$('height').valueAsNumber;
+  if(!fits(w,h)){
+    $('sizeNote').textContent='Enter 8–1,200 inches per side. The long side must be at most 6 times the short side. The previous area is still active.';
+    return;
+  }
+  state.width=+w.toFixed(2);state.height=+h.toFixed(2);changeSetup(true);
+};
+$('clear').onclick=()=>reset();
+$('resetAll').onclick=()=>{
+  Object.assign(state,defaults);motion='easy';$('playback').value='4';$('heat').checked=false;
+  $('guide').setAttribute('aria-pressed','true');$('tabs').children[0].click();reset(true);
+};
+$('guide').onclick=()=>{$('guide').setAttribute('aria-pressed',String($('guide').getAttribute('aria-pressed')!=='true'));draw(true)};
+$('heat').oninput=()=>{instructions();draw(true)};
+$('art').onchange=()=>{state.art=$('art').value;changeSetup(true)};
+$('threshold').oninput=$('invert').onchange=()=>changeSetup(true);
+function animate(now) {
+  if(!playing)return;
+  requested=finishing?Infinity:requested+min(.12,max(0,(now-lastFrame)/1000))*Number($('playback').value);
+  lastFrame=now;
+  advance(run,requested,finishing?25:10);
+  if(run.done){stop();instructions()}
+  draw();
+  if(playing)frame=requestAnimationFrame(animate);
+}
+function pause(){
+  stop();sample=false;instructions();draw();
+}
+function play(fast){
+  if(run.limit||!mask.area)return;
+  if(manual||run.done)reset();
+  stop();playing=true;sample=false;finishing=fast;
+  requested=run.t;lastFrame=performance.now();
+  instructions();frame=requestAnimationFrame(animate);
+}
+$('run').onclick=()=>playing?pause():play(false);
+$('finish').onclick=()=>play(true);
+function move(e){
+  const b=wall.getBoundingClientRect();
+  aim.x=clamp((e.clientX-b.left)/b.width,0,1)*mask.w;
+  aim.y=clamp((e.clientY-b.top)/b.height,0,1)*mask.h;
+}
+function hover(){
+  if(playing||run.done||run.limit)return;
+  const p=gait(state,aim.x,aim.y,run.t,{x:0,y:0},1);
+  rig(p);reticle(p);oled(p,fmt(fill(run))+'%');
+  $('where').textContent='X '+fmt(p.x)+'″  Y '+fmt(mask.h-p.y)+'″';
+}
+function manualFrame(){
+  if(contact===null)return;
+  sampleManual();draw();frame=requestAnimationFrame(manualFrame);
+}
+function sampleManual(){
+  const now=performance.now(), dt=clamp((now-lastManual.stamp)/1000,.00001,.1);
+  const dx=aim.x-lastManual.x,dy=aim.y-lastManual.y,t=run.t;
+  const n=min(2048,max(1,Math.ceil(dt*max(160,state.hz*6)),Math.ceil(Math.hypot(dx,dy)/max(.02,min(1,state.span)*.18))));
+  for(let i=1;i<=n;i++){
+    const q=i/n;
+    tick(run,lastManual.x+q*dx,lastManual.y+q*dy,t+q*dt,dt/n);
+  }
+  run.travel+=Math.hypot(dx,dy);
+  lastManual={...aim,stamp:now};
+}
+function begin(token){
+  if(run.limit||!mask.area||contact!==null)return;
+  stop();
+  if(!manual){manual=true;sample=false;run.done=false;run.row=run.step=0;}
+  contact=token;
+  run.history.length=0;run.pose=null;
+  if(!run.t)gait(state,aim.x,aim.y,0,run.servo,1);
+  lastManual={...aim,stamp:performance.now()};
+  tick(run,aim.x,aim.y,run.t,0);
+  instructions();manualFrame();
+}
+function end(){
+  if(contact===null)return;
+  sampleManual();stop();draw();instructions();
+}
+wall.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||contact!==null||!ready)return;
+  wall.setPointerCapture(e.pointerId);move(e);begin(e.pointerId);
+};
+wall.onpointermove=e=>{
+  if(!e.isPrimary||!ready)return;
+  if(contact===null){move(e);hover();return;}
+  if(contact!==e.pointerId)return;
+  move(e);
+  if(aim.x===0||aim.x===mask.w||aim.y===0||aim.y===mask.h)end();
+};
+wall.onpointerup=e=>{if(contact===e.pointerId){move(e);end()}};
+wall.onlostpointercapture=wall.onpointercancel=wall.onblur=end;
+window.onblur=end;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){end();if(playing)pause()}});
+wall.onkeydown=e=>{
+  if(e.code==='Space'){e.preventDefault();if(!e.repeat)begin('key');return;}
+  const moves={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+  if(!Object.hasOwn(moves,e.key))return;
+  e.preventDefault();
+  aim.x=clamp(aim.x+moves[e.key][0]*mask.w/120,0,mask.w);
+  aim.y=clamp(aim.y+moves[e.key][1]*mask.h/120,0,mask.h);
+  if(contact===null)hover();
+};
+wall.onkeyup=e=>{if(e.code==='Space'&&contact==='key')end()};
+
+
+let compareID=0, compareMode='mounts', results=[];
+function compare(value){
+  compareMode=value;segmented('comparisonMode',value);
+  const mountTest=value==='mounts', id=++compareID;
+  const choices=mountTest?Object.keys(mounts).map(mount=>({...state,mount})):
+    Object.keys(heads).map(head=>head===state.head?{...state}:headSetup(state,head));
+  const fixed=mountTest?heads[state.head].label:mounts[state.mount];
+  $('conditions').textContent=fixed+' · '+fmt(state.width)+' × '+fmt(state.height)+' in · '+state.speed+' in/s · '+state.overlap+'% overlap · '+state.delay+' ms lag. '+
+    (mountTest?$('preset').selectedOptions[0].textContent+' · '+$('surfaceType').selectedOptions[0].textContent+'. Same input path for each mount.':'Other heads use reference gaps and maximum listed widths. UV uses encoder travel. Flow is normalized for comparison.');
+  $('cards').style.setProperty('--count',choices.length);
+  $('cards').replaceChildren();
+  results=[];$('saveTable').disabled=true;
+  $('conclusion').textContent='Computing each pass…';
+  const jobs=choices.map(s=>{
+    const r=makeRun(s,mask);
+    const card=document.createElement('article');
+    card.className='card';
+    const name=mountTest?mounts[s.mount]:heads[s.head].label;
+    card.innerHTML='<h3>'+name+'</h3><small>'+fmt(r.route.swath,3)+'″ · '+fmt(r.route.count,0)+' rows</small><canvas aria-label="Result: '+name+'"></canvas><div class="data"></div><button class="outline" disabled>Computing…</button>';
+    $('cards').append(card);
+    const c=card.querySelector('canvas');
+    c.width=mask.W;c.height=mask.H;
+    const cx=c.getContext('2d'),buf=cx.createImageData(mask.W,mask.H);
+    const btn=card.querySelector('button');
+    btn.onclick=()=>{
+      $('results').close();Object.assign(state,s);reset();run=r;sync();instructions();draw(true);$('stage').scrollIntoView({block:'center'});
+    };
+    return {r,cx,buf,btn,card,name,shown:false};
+  });
+  function step(){
+    if(id!==compareID||!$('results').open)return;
+    for(const job of jobs){
+      const {r,cx,buf,btn,card}=job;
+      if(job.shown)continue;
+      if(!r.limit)advance(r,Infinity,5);
+      if(r.done||r.limit){
+        job.shown=true;
+        raster(r,buf,true,$('heat').checked);cx.putImageData(buf,0,0);
+        card.querySelector('.data').innerHTML='Sweep<b>'+clock(r.route.time)+'</b>Filled<b>'+(r.limit?'—':fmt(fill(r))+'%')+'</b>Spill<b>'+(r.limit?'—':fmt(spill(r))+'%')+'</b>Peak tilt<b>'+(r.limit?'—':fmt(r.maxAngle)+'°')+'</b>Gap change<b>'+(r.limit?'—':fmt(r.maxGap*25.4)+' mm')+'</b>Blocked<b>'+(r.limit?'—':fmt(r.stopTime,2)+' s')+'</b>';
+        btn.disabled=r.limit;btn.textContent=r.limit?'Below resolution':'Load result';
+      }else btn.textContent='Computing '+Math.floor(r.t/r.route.time*100)+'%';
+    }
+    if(!jobs.every(j=>j.shown)){requestAnimationFrame(step);return;}
+    results=jobs.map(j=>j.r);
+    $('saveTable').disabled=false;
+    $('conclusion').textContent=jobs.some(j=>j.r.limit)?'Some stripes are too fine for this panel. Compare a smaller area to see their paint.':
+      'Completed on clean panels. A pass with no spill may also have missed much of the image. Check both figures.';
+  }
+  requestAnimationFrame(step);
+}
+$('compare').onclick=()=>{
+  end();if(playing)pause();
+  $('results').showModal();
+  compare(compareMode);
+};
+buttons('comparisonMode',compare);
+$('results').onclose=()=>{compareID++;results=[];$('cards').replaceChildren()};
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('help').onclick=()=>{if(playing)pause();$('info').showModal();$('info').scrollTop=0};
+$('limits').onclick=()=>{$('help').click();$('assumptions').scrollIntoView({block:'start'})};
+function download(blob,name){
+  if(!blob)return notify('Export failed.');
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('saveTable').onclick=()=>{
+  const rows=['model,mount,head,art,width_in,height_in,span_in,gap_mm,speed_in_s,overlap_percent,turn_s,mode,rate_hz,flow_percent,delay_ms,swing_deg,bias_deg,drift_in,surface,gimbal_deg,slew_deg_s,adaptive,rows,path_ft,sweep_s,filled_percent,spill_percent,peak_tilt_deg,max_gap_change_mm,blocked_s'];
+  for(const r of results){
+    const s=r.s,uv=s.head==='uv',g=s.mount==='gimbal';
+    rows.push(['browser-v1',s.mount,s.head,s.art,s.width,s.height,s.span,s.gap*25.4,s.speed,s.overlap,s.turn,uv?'encoder':s.mode,uv||s.mode==='continuous'?'':s.hz,uv?'':s.flow,s.delay,s.swing,s.bias,s.drift,s.surfaceType,g?s.angle:'',g?s.slew:'',s.adaptive,r.route.count,r.route.count*s.width/12,r.route.time,
+      ...(r.limit?['','','','','']:[fill(r),spill(r),r.maxAngle,r.maxGap*25.4,r.stopTime])].join(','));
+  }
+  download(new Blob([rows.join('\r\n')],{type:'text/csv'}),'wand-comparison.csv');
+};
+$('save').onclick=()=>{
+  const c=document.createElement('canvas');c.width=mask.W;c.height=mask.H;
+  const ctx=c.getContext('2d'), buf=ctx.createImageData(c.width,c.height);
+  raster(run,buf,false,false);ctx.putImageData(buf,0,0);
+  c.toBlob(b=>download(b,'wand-'+state.head+'-'+state.mount+'.png'));
+};
+async function copy(text,done){
+  try{await navigator.clipboard.writeText(text);notify(done)}
+  catch{window.prompt('Copy this text',text)}
+}
+$('copy').onclick=()=>{
+  const u=new URL(location.href);u.search='';u.hash='';
+  for(const [k,v] of Object.entries(state)){
+    if(k==='art'&&v==='custom')continue;
+    u.searchParams.set(k,v);
+  }
+  u.searchParams.set('play',$('playback').value);
+  copy(u.href,state.art==='custom'?'Link copied. Reimport your image on the other device.':'Setup link copied. Paint is excluded.');
+};
+$('copyNotes').onclick=()=>copy($('brief').textContent+' Modeled result so far: '+fmt(fill(run))+'% filled, '+fmt(spill(run))+'% spill in '+clock(run.t)+'.','Run notes copied.');
+function readLink(){
+  const q=new URLSearchParams(location.search);
+  if(!q.size)return true;
+  if(q.get('study')==='reach'){
+    Object.assign(state,motions.reach,{width:24,height:16,span:2,overlap:50,surfaceType:'seam'});
+    motion='reach';return false;
+  }
+  function pick(k,choices){const v=q.get(k);if(choices.includes(v))state[k]=v}
+  pick('head',Object.keys(heads));Object.assign(state,headSetup(state,state.head));
+  pick('mount',Object.keys(mounts));pick('mode',['continuous','pulsed','auto']);
+  pick('ink',Object.keys(inks));pick('art',['bird','alpine','letter','solid','test']);
+  pick('surfaceType',['flat','ripple','seam']);
+  const w=q.has('w')?Number(q.get('w'))*12:Number(q.get('width')),h=q.has('h')?Number(q.get('h'))*12:Number(q.get('height'));
+  if(fits(w,h)){state.width=+w.toFixed(2);state.height=+h.toFixed(2);if(q.has('w')&&!q.has('art'))state.art='solid'}
+  else if(q.has('w')||q.has('width'))queryValid=false;
+  for(const [key,label,lo,hi] of settings){
+    if(!q.has(key))continue;
+    const v=Number(q.get(key));
+    if(!Number.isFinite(v))continue;
+    if(key==='span'){
+      const h=heads[state.head];
+      if(h.min)state.span=clamp(v,h.min,h.max);
+    }else if(key!=='gap'||state.head!=='uv')state[key]=clamp(v,lo,hi);
+  }
+  state.adaptive=['fan','round'].includes(state.head)&&q.get('adaptive')==='true';
+  motion=Object.keys(motions).find(k=>Object.entries(motions[k]).every(([key,v])=>v===state[key]))||'custom';
+  if([...$('playback').options].some(o=>o.value===q.get('play')))$('playback').value=q.get('play');
+  return false;
+}
+async function decoded(src){
+  const img=new Image();img.src=src;await img.decode();return img;
+}
+let importing=0;
+async function upload(file){
+  if(!file)return;
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>20*1024*1024)return notify('Choose a PNG, JPEG or WebP up to 20 MB.');
+  const id=++importing,url=URL.createObjectURL(file);
+  try{
+    const img=await decoded(url);if(id!==importing)return;
+    if(img.naturalWidth*img.naturalHeight>36000000)throw Error();
+    images.custom=img;
+    $('art').querySelector('[value=custom]').hidden=false;
+    $('threshold').value=155;$('invert').checked=false;
+    state.art='custom';reset(true);notify('Stencil loaded locally. Adjust threshold to refine it.');
+  }catch{notify('Could not read the image. Try a smaller PNG or JPEG.')}
+  finally{URL.revokeObjectURL(url)}
+}
+$('upload').onclick=()=>$('file').click();
+$('file').onchange=e=>{upload(e.target.files[0]);e.target.value=''};
+$('stage').ondragover=e=>{e.preventDefault();$('stage').classList.add('over')};
+$('stage').ondragleave=()=>$('stage').classList.remove('over');
+$('stage').ondrop=e=>{e.preventDefault();$('stage').classList.remove('over');upload(e.dataTransfer.files[0])};
+async function start(){
+  const example=readLink();
+  await Promise.all(Object.keys(artData).map(async key=>images[key]=await decoded('data:image/svg+xml;base64,'+artData[key])));
+  ready=true;reset(true,example);
+  new ResizeObserver(resize).observe($('stage'));
+  const query=new URLSearchParams(location.search);
+  const requestedView=query.get('study')==='reach'?'mounts':query.get('compare');
+  if(['mounts','heads'].includes(requestedView)){compareMode=requestedView;$('compare').click()}
+  if(!queryValid)notify('Wall out of range. Loaded the standard panel.');
+}
+start().catch(()=>notify('The playground could not initialize. Please reload the page.'));
+
+
+</script>
+</body></html>

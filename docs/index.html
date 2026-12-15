@@ -14,8 +14,8 @@
 <meta property="og:image:alt" content="A side-by-side comparison of four simulated sweeps.">
 <link rel="canonical" href="https://nathanabrewer.github.io/wand-studio/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/showcase.css?v=3">
-<script defer src="assets/showcase.js?v=3"></script>
+<link rel="stylesheet" href="assets/showcase.css?v=4">
+<script defer src="assets/showcase.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,6 +23,7 @@
   <div class="wrap mast">
     <a class="brand" href="./"><img src="assets/mark.svg" width="40" height="40" alt="">Wand Studio</a>
     <nav aria-label="Main" id="menu">
+      <a class="nav-play" href="playground.html">Playground</a>
       <a href="#coverage">Coverage</a><a href="#try">Try a pass</a><a href="#tracking">Tracking</a><a href="#comparison" id="watch">Simulator</a>
     </nav>
     <a class="guide" href="field-guide.html">Field guide
@@ -41,7 +42,7 @@
         <h1 id="opening">Two inches. <br>A 100-foot wall.</h1>
         <p>Imagine a letter three stories tall. Our first spray head makes a round mark up to two inches wide. Could a tracked wand trace the edges and a wider fan fill the middle?</p>
         <div class="actions">
-          <a class="primary" href="#try">Try a single pass <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a class="primary" href="playground.html">Open Playground <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
           <a class="more" href="#rig">See the setup <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -65,9 +66,20 @@
       <div class="dimensions">
         <label>Wall width (ft)<input id="wall-w" type="number" value="10" min="1" max="500" step="any" inputmode="decimal"></label>
         <label>Height (ft)<input id="wall-h" type="number" value="8" min="1" max="500" step="any" inputmode="decimal"></label>
-        <label>Overlap<select id="overlap"><option value="0">0%</option><option value=".1">10%</option><option value=".25">25%</option><option value=".5">50%</option></select></label>
+        <label>Overlap<select id="overlap"><option value="0">0%</option><option value=".1">10%</option><option value=".25">25%</option><option value=".5">50%</option><option value=".75">75%</option></select></label>
       </div>
-      <p id="count-note">Start at zero for the geometric minimum. Try 50% to see how overlapping passes change the count.</p>
+      <div class="play-wall">
+        <label>Playground head
+          <select id="wall-head" disabled>
+            <option value="round">2″ round</option>
+            <option value="uv" selected>54.1 mm UV</option>
+            <option value="fan">6″ fan</option>
+            <option value="airless">10″ airless</option>
+          </select>
+        </label>
+        <a id="try-wall" aria-disabled="true" aria-describedby="count-note">Try this wall <span aria-hidden="true">→</span></a>
+      </div>
+      <p id="count-note" role="status">Zero overlap gives the fewest passes. Try 50% to compare.</p>
     </div>
     <div class="numbers">
       <table aria-label="Full-width rows and distance for a single layer">
@@ -87,7 +99,10 @@
   <section id="try" class="dark" aria-labelledby="try-title">
     <div class="wrap">
       <p class="kicker">One color · Browser simulation</p>
-      <h2 id="try-title">Try to hold an edge.</h2>
+      <div class="practice-heading">
+        <h2 id="try-title">Try to hold an edge.</h2>
+        <a class="more" href="playground.html">Try a full wall in Playground <span aria-hidden="true">→</span></a>
+      </div>
       <p id="directions">Hold and drag across the gray letters. Paint starts when the center hits a letter. The whole spot lands, even across the outline. A fast pulsed pass leaves gaps.</p>
       <div class="station">
         <div class="work">

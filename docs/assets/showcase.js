@@ -26,7 +26,6 @@ document.querySelector('#watch').addEventListener('click', e => {
 
 // The silhouettes compare nominal widths. The texture only distinguishes inkjet from spray.
 const widths = {round: 2, uv: 54.1 / 25.4, fan: 6, airless: 10};
-let selected = 'uv';
 const id = name => document.getElementById(name);
 function stripe(canvas, name) {
   const c = canvas.getContext('2d');
@@ -61,7 +60,35 @@ function stripe(canvas, name) {
 }
 const labels = {round:'Paasche A-AUAR-0', uv:'Ricoh MH5420', fan:'Paasche A-AUAF-0', airless:'Graco 515'};
 const number = (value, places = 1) => value.toLocaleString('en-US',{maximumFractionDigits:places});
+const countNote = id('count-note');
+const countHint = countNote.textContent;
+function updatePlayground(head, width, height, overlap) {
+  const link = id('try-wall');
+  const [w, h] = [width, height].map(n => Math.round((n + n * Number.EPSILON) * 100) / 100);
+  const percent = Math.round(overlap * 100);
+  let warning = '';
+  if (![width, height].every(n => n >= 1 && n <= 100)) {
+    warning = 'Playground needs a width and height of 1–100 ft each.';
+  } else if (Math.max(width, height) > 6 * Math.min(width, height) + 1e-10 ||
+             Math.max(w, h) > 6 * Math.min(w, h) + 1e-10) {
+    warning = 'For Playground, the long side can be up to 6× the short side.';
+  } else if (!(percent >= 0 && percent <= 75)) {
+    warning = 'Playground supports 0–75% overlap.';
+  }
+  if (warning) {
+    link.removeAttribute('href');
+    link.setAttribute('aria-disabled', 'true');
+  } else {
+    link.removeAttribute('aria-disabled');
+    link.href = 'playground.html?' + new URLSearchParams({head, w, h, overlap: percent});
+  }
+  countNote.classList.toggle('warning', Boolean(warning));
+  const hint = warning || (w !== width || h !== height ?
+    'Playground rounds this wall to ' + w + ' × ' + h + ' ft.' : countHint);
+  if (countNote.textContent !== hint) countNote.textContent = hint;
+}
 function countPasses() {
+  const selected = id('wall-head').value;
   const w = id('wall-w').valueAsNumber, h = id('wall-h').valueAsNumber;
   const overlap = Number(id('overlap').value);
   const valid = [w,h].every(n => n>=1 && n<=500);
@@ -75,13 +102,16 @@ function countPasses() {
   id('result').textContent = valid ?
     'One '+number(w,2)+' ft pass of the '+labels[selected]+' spans '+number(w*widths[selected]/12,3)+' sq ft before overlap.' :
     'Enter a width and height between 1 and 500 feet.';
+  updatePlayground(selected, w, h, overlap);
 }
 for (const strip of document.querySelectorAll('[data-head]')) {
   stripe(strip.querySelector('canvas'),strip.dataset.head);
-  strip.addEventListener('click',()=>{ selected=strip.dataset.head; countPasses(); });
+  strip.addEventListener('click',()=>{ id('wall-head').value=strip.dataset.head; countPasses(); });
 }
-for (const field of document.querySelectorAll('.dimensions input, .dimensions select')) field.addEventListener('input',countPasses);
+for (const field of document.querySelectorAll('#coverage input, #coverage select')) field.addEventListener('input',countPasses);
 countPasses();
+id('wall-head').disabled = false;
+window.addEventListener('pageshow', countPasses);
 
 // A single-color illustration on a 24 by 16 inch sample. No live device connection.
 const panel = id('paper');
