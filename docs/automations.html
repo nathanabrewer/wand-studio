@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automations · Wand Studio</title>
+<meta name="description" content="When the wand feels slow, is the paint calculation late, or is the hand outside the accepted distance? A repeatable motion lets us change one part of the setup and check both explanations.">
+<meta name="theme-color" content="#fafbf8">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/studio.css">
+<script defer src="assets/studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="./"><img width="37" height="37" src="assets/mark.svg" alt="">Wand Studio</a>
+<nav aria-label="Guide">
+<a href="build.html">Build sheets</a><a href="specs.html">Specs</a><a href="software.html">Software</a><a aria-current="page" href="automations.html">Automations</a><a href="ideas.html">Ideas</a>
+</nav>
+<a class="git" href="https://github.com/nathanabrewer/wand-studio"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.04 1.76 2.7 1.25 3.36.96.11-.75.41-1.25.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.11-.29-.51-1.46.12-3.04 0 0 .97-.31 3.17 1.18a11.3 11.3 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04a4.47 4.47 0 0 1 1.19 3.09c0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main" class="wrap manual">
+<aside><b>On this page</b><a href="#wave-test">Wave test</a><a href="#reading-a-result">Reading a result</a><a href="#one-mac-timing-check">One-Mac timing check</a><a href="#automatic-sweeps">Automatic sweeps</a><a href="#link-and-regression-tests">Link and regression tests</a><button type="button" class="btn" id="print">Print / Save PDF</button></aside>
+<article>
+<h1 id="automations">Automations</h1>
+<p>When the wand feels slow, is the paint calculation late, or is the hand outside the accepted distance? A repeatable motion lets us change one part of the setup and check both explanations.</p>
+<h2 id="wave-test">Wave test</h2>
+<p>In Wand Space 0.16 choose <strong>Paint studio → Wave test → Run all</strong>. Rest your hand. The software supplies the motion. A full comparison takes about 35 seconds plus synchronization. A Vision Pro only run takes about 18 seconds.</p>
+<p>Each pass gets a fresh practice card and the same 3.5-second hand trace. A smooth pass turns into fast reversals, a brief tracking loss and loose loops with changing depth and angle. A fixed seed makes the path repeatable. <strong>Replay</strong> keeps it. <strong>New motion</strong> changes it.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Pass</th>
+<th>Mount</th>
+<th>Spray</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current setup</td>
+<td>Current manual mount, or freehand for two strings</td>
+<td>Current settings</td>
+</tr>
+<tr>
+<td>Detail</td>
+<td>Freehand</td>
+<td>Continuous, 10 mm spot</td>
+</tr>
+<tr>
+<td>Fast</td>
+<td>Freehand</td>
+<td>Auto, 40 mm spot</td>
+</tr>
+<tr>
+<td>Pulsed</td>
+<td>Freehand</td>
+<td>Standard, 20 Hz ceiling</td>
+</tr>
+<tr>
+<td>Wheels</td>
+<td>Four wheels</td>
+<td>Continuous, 40 mm spot</td>
+</tr>
+</tbody>
+</table></div>
+<p>The virtual hand is sampled at 60 Hz. Of 210 ticks, 196 inputs reach the solver, including one lift. Each profile uses the same nozzle bank and relative movement around its own target distance. The order of local and assisted passes alternates.</p>
+<p>The two processors start from identical paint state. The test compares their finished pixels and excludes mismatched pairs from the recommendation. If the Mac disconnects, the test reports an incomplete pass and finishes the remaining local work. The practice card stays separate from the mural.</p>
+<h2 id="reading-a-result">Reading a result</h2>
+<ul>
+<li><strong>p95 response</strong> is the interval within which 95% of scheduled inputs were applied. At 60 Hz each new input is due after 16.7 ms.</li>
+<li><strong>Solve</strong> times the paint calculation. <strong>Reply</strong> includes the Mac solver, packing and transport. The full response also includes scheduling and applying the returned changes. The percentiles overlap and should not be added.</li>
+<li><strong>Blocked inputs</strong> count distance and angle exclusions. They help separate missed geometry from a delayed decision.</li>
+<li><strong>Filled</strong> is the share of the target painted the right color. <strong>Spill</strong> counts paint outside the target or in the wrong color. Both use the same opacity threshold.</li>
+<li><strong>Best balance</strong> ranks coverage multiplied by the correctly placed fraction and the on-time fraction. The score favors useful paint delivered on time. It can favor a wider spot even if fine detail matters more for a particular image.</li>
+</ul>
+<h2 id="one-mac-timing-check">One-Mac timing check</h2>
+<p>This development check ran the replay client and the actual Wand Studio service on the <strong>same Mac</strong>. The client used six tips in a repeated red, green and blue layout. The current setup was also Detail, providing a repeat. All five final images matched across 980 paired inputs.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th style="text-align: right;">Local response</th>
+<th style="text-align: right;">Assisted response</th>
+<th style="text-align: right;">Mac solve</th>
+<th style="text-align: right;">Reply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current setup</td>
+<td style="text-align: right;">4.5 ms</td>
+<td style="text-align: right;">11.1 ms</td>
+<td style="text-align: right;">0.107 ms</td>
+<td style="text-align: right;">7.13 ms</td>
+</tr>
+<tr>
+<td>Detail</td>
+<td style="text-align: right;">4.4 ms</td>
+<td style="text-align: right;">13.6 ms</td>
+<td style="text-align: right;">0.118 ms</td>
+<td style="text-align: right;">7.99 ms</td>
+</tr>
+<tr>
+<td>Fast</td>
+<td style="text-align: right;">6.3 ms</td>
+<td style="text-align: right;">12.5 ms</td>
+<td style="text-align: right;">0.373 ms</td>
+<td style="text-align: right;">7.97 ms</td>
+</tr>
+<tr>
+<td>Pulsed</td>
+<td style="text-align: right;">5.4 ms</td>
+<td style="text-align: right;">12.2 ms</td>
+<td style="text-align: right;">0.143 ms</td>
+<td style="text-align: right;">6.95 ms</td>
+</tr>
+<tr>
+<td>Wheels</td>
+<td style="text-align: right;">4.3 ms</td>
+<td style="text-align: right;">11.3 ms</td>
+<td style="text-align: right;">0.371 ms</td>
+<td style="text-align: right;">6.76 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>All values are p95. The additional messaging cost exceeded the paint calculation in this check. A headset-to-Mac run is needed to judge performance over Wi-Fi. The replay excludes optical hand tracking, immersive rendering and display latency. It cannot predict a physical valve’s response.</p>
+<h2 id="automatic-sweeps">Automatic sweeps</h2>
+<p><strong>Compare</strong> paints four clean copies of one image with 1, 3, 5 and 7 nozzles on the same clock. It holds the wall dimensions, spray, placement and motion limits constant. Pause to inspect gaps or finish all four routes to compare cost and time.</p>
+<p><a href="assets/compare-sweeps.mp4">Watch the comparison</a> · <a href="specs.html">See the measured simulation outputs</a></p>
+<p>A separate <strong>Try a sweep</strong> exercise repeats Steady, Quick and Wobbly motion across four test cards. This visual exercise helps choose a mount. Use Wave test to compare processors.</p>
+<p><img loading="lazy" alt="The four motion exercise cards in Wand Space" src="assets/try-sweep.jpg" /></p>
+<h2 id="link-and-regression-tests">Link and regression tests</h2>
+<p>The Mac can compare USB serial and UDP echoes with the controller outputs disabled. Record median, p95, p99 and packet loss separately for each path. Repeat with tracking active to check contention. Echo timing covers the message round trip.</p>
+<p>The development suite checks reproducible motion, recovery after tracking loss, identical paint checkpoints, timeouts and fallback. The 0.16 development run passed 66 automated tests. Separate checks interrupted an active pass and verified that cancellation and a dropped connection left the original mural alone.</p>
+<p><a href="software.html">Explore the apps</a> · <a href="ideas.html">See what remains to measure</a></p>
+<div class="source"><a href="https://github.com/nathanabrewer/wand-studio/blob/main/guide/automations.md">Read on GitHub ↗</a><a href="ideas.html">Ideas and experiments →</a></div>
+</article>
+</main>
+<footer><div class="wrap"><a class="brand" href="./"><img width="29" height="29" src="assets/mark.svg" alt="">Wand Studio</a><p>Research prototype. Paint and wall times are simulated.</p><a href="https://github.com/nathanabrewer/wand-studio">Public notebook ↗</a></div></footer>
+</body>
+</html>

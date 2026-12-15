@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build sheets · Wand Studio</title>
+<meta name="description" content="The first prototype pairs one round spray head with a small gravity cup. These sheets separate the parts for that bench prototype from the equipment already available for tracking and software tests.">
+<meta name="theme-color" content="#fafbf8">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/studio.css">
+<script defer src="assets/studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="./"><img width="37" height="37" src="assets/mark.svg" alt="">Wand Studio</a>
+<nav aria-label="Guide">
+<a aria-current="page" href="build.html">Build sheets</a><a href="specs.html">Specs</a><a href="software.html">Software</a><a href="automations.html">Automations</a><a href="ideas.html">Ideas</a>
+</nav>
+<a class="git" href="https://github.com/nathanabrewer/wand-studio"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.04 1.76 2.7 1.25 3.36.96.11-.75.41-1.25.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.11-.29-.51-1.46.12-3.04 0 0 .97-.31 3.17 1.18a11.3 11.3 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04a4.47 4.47 0 0 1 1.19 3.09c0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main" class="wrap manual">
+<aside><b>On this page</b><a href="#sheet-a-the-paint-wand">Sheet A · The paint wand</a><a href="#sheet-b-controls-and-tracking">Sheet B · Controls and tracking</a><a href="#sheet-c-parts-budget">Sheet C · Parts budget</a><a href="#sheet-d-outstanding-checks">Sheet D · Outstanding checks</a><button type="button" class="btn" id="print">Print / Save PDF</button></aside>
+<article>
+<h1 id="build-sheets">Build sheets</h1>
+<p>The first prototype pairs one round spray head with a small gravity cup. These sheets separate the parts for that bench prototype from the equipment already available for tracking and software tests.</p>
+<p><a href="data/parts.csv">Download all 36 lines as CSV</a> · <a href="data/measurement-sheet.csv">Blank measurement sheet</a></p>
+<h2 id="sheet-a-the-paint-wand">Sheet A · The paint wand</h2>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Selection</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paint head</td>
+<td>Paasche A-AUAR-0</td>
+<td>Size 0 round pattern with a nominal 0.021 in fluid opening</td>
+</tr>
+<tr>
+<td>Paint supply</td>
+<td>Paasche 27SC</td>
+<td>3 US fl oz gravity cup, about 89 mL, for small samples</td>
+</tr>
+<tr>
+<td>Control valve</td>
+<td>Festo MHE2-MS1H-3/2G-QS-4</td>
+<td>24 V pilot valve for the actuator path</td>
+</tr>
+<tr>
+<td>Air preparation</td>
+<td>Filter, two additional regulators, gauge and fittings</td>
+<td>Separate control of atomization and actuation</td>
+</tr>
+<tr>
+<td>Motion reference</td>
+<td>HTC Vive tracker and measured tip offset</td>
+<td>Locate the virtual tip relative to a registered wall</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>27SC cup is included</strong> in the one-head baseline. The cup is the sample reservoir. The separate regulators let the model distinguish the air used to atomize the paint from the signal that opens the head.</p>
+<h2 id="sheet-b-controls-and-tracking">Sheet B · Controls and tracking</h2>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Subsystem</th>
+<th>Bench components</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wired comparison</td>
+<td>P1AM-100, transistor I/O, spring terminals and USB cable</td>
+<td>Included in the parts list</td>
+</tr>
+<tr>
+<td>Stationary power</td>
+<td>Two 24 V supplies, enclosure, cable and rail hardware</td>
+<td>Included in the parts list</td>
+</tr>
+<tr>
+<td>Operator station</td>
+<td>Stop and hold controls, contact blocks, enclosure</td>
+<td>Included in the parts list</td>
+</tr>
+<tr>
+<td>Wireless timing</td>
+<td>ESP32 development board and data cable</td>
+<td>Existing equipment for echo tests</td>
+</tr>
+<tr>
+<td>Air source</td>
+<td>Compressor and hose</td>
+<td>Existing equipment, connector profile and available airflow unresolved</td>
+</tr>
+<tr>
+<td>Spatial reference</td>
+<td>Mac, Vision Pro, iPhone and Vive tracking equipment</td>
+<td>Separate from the parts budget</td>
+</tr>
+</tbody>
+</table></div>
+<p>The wired and wireless paths are alternatives for timing experiments. The mixed-reality demo runs with all paint hardware disconnected. The current firmware exercises communication with physical outputs disabled by default.</p>
+<h2 id="sheet-c-parts-budget">Sheet C · Parts budget</h2>
+<p>These are historical component prices in US dollars. The first prototype includes the wired controls. The budget excludes existing tools, tracking hardware, paint, consumables, labor and any additions discovered during inspection.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Supplier</th>
+<th style="text-align: right;">Lines</th>
+<th style="text-align: right;">Parts subtotal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paasche</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">$201.25</td>
+</tr>
+<tr>
+<td>Next Day Automation</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">$198.50</td>
+</tr>
+<tr>
+<td>AutomationDirect</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">$520.25</td>
+</tr>
+<tr>
+<td><strong>Total before shipping and tax</strong></td>
+<td style="text-align: right;"><strong>36</strong></td>
+<td style="text-align: right;"><strong>$920.00</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The table below counts packs as purchased. Cable quantities are feet. A line in the list records a selection and does not certify that the part arrived or passed inspection.</p>
+<h3 id="paasche">Paasche</h3>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Component</th>
+<th style="text-align: right;">Quantity</th>
+<th style="text-align: right;">USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-AUAR-0</td>
+<td>Automatic spray head</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$185.00</td>
+</tr>
+<tr>
+<td>27SC</td>
+<td>3 oz gravity cup</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$16.25</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="next-day-automation">Next Day Automation</h3>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Component</th>
+<th style="text-align: right;">Quantity</th>
+<th style="text-align: right;">USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MHE2-MS1H-3/2G-QS-4</td>
+<td>Pilot valve</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$70.00</td>
+</tr>
+<tr>
+<td>TU0425Y1-20</td>
+<td>4 mm air tube</td>
+<td style="text-align: right;">1 lot</td>
+<td style="text-align: right;">$30.00</td>
+</tr>
+<tr>
+<td>LR-1/8-D-O-7-MICRO</td>
+<td>Actuation regulator</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$75.00</td>
+</tr>
+<tr>
+<td>R08-02-D0G0B</td>
+<td>Atomization regulator</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$23.50</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="automationdirect">AutomationDirect</h3>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Component</th>
+<th style="text-align: right;">Quantity</th>
+<th style="text-align: right;">USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5U12B242</td>
+<td>Filter / regulator</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$41.50</td>
+</tr>
+<tr>
+<td>9700110</td>
+<td>Main gauge</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$8.75</td>
+</tr>
+<tr>
+<td>88257C1</td>
+<td>Gauge port plug</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$1.75</td>
+</tr>
+<tr>
+<td>BFMT-14N</td>
+<td>Manifold tees</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$12.50</td>
+</tr>
+<tr>
+<td>BFMC-14N</td>
+<td>Brass nipples</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$9.00</td>
+</tr>
+<tr>
+<td>ARV-22</td>
+<td>Shutoff &amp; dump</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$38.50</td>
+</tr>
+<tr>
+<td>MS532-14N</td>
+<td>Straight adapters</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$6.50</td>
+</tr>
+<tr>
+<td>FE532-14N</td>
+<td>Female elbows</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$20.50</td>
+</tr>
+<tr>
+<td>TS12-260</td>
+<td>Thread seal tape</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$5.25</td>
+</tr>
+<tr>
+<td>GCX3136</td>
+<td>Stop button</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$15.50</td>
+</tr>
+<tr>
+<td>GCX1100</td>
+<td>Hold to enable</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$9.00</td>
+</tr>
+<tr>
+<td>ECX1030-2</td>
+<td>Stop feedback</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$8.75</td>
+</tr>
+<tr>
+<td>ECX1040-2</td>
+<td>Enable feedback</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$8.75</td>
+</tr>
+<tr>
+<td>SA106-40SL</td>
+<td>Switch station</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$11.50</td>
+</tr>
+<tr>
+<td>P1AM-100</td>
+<td>Wired controller</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$70.00</td>
+</tr>
+<tr>
+<td>P1-15CDD2</td>
+<td>Transistor I/O</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$49.00</td>
+</tr>
+<tr>
+<td>P2-RTB-1</td>
+<td>Spring terminals</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$10.00</td>
+</tr>
+<tr>
+<td>USB-CBL-AMICB6</td>
+<td>USB data cable</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$5.75</td>
+</tr>
+<tr>
+<td>PSA-24-15</td>
+<td>24 V supply</td>
+<td style="text-align: right;">2 each</td>
+<td style="text-align: right;">$36.00</td>
+</tr>
+<tr>
+<td>SC121208NK</td>
+<td>Control enclosure</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$45.50</td>
+</tr>
+<tr>
+<td>WGNDKT</td>
+<td>Grounding kit</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$3.25</td>
+</tr>
+<tr>
+<td>DN-R35S1-2</td>
+<td>DIN rail</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$9.25</td>
+</tr>
+<tr>
+<td>DN-QEB35-10</td>
+<td>Rail stops</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$13.00</td>
+</tr>
+<tr>
+<td>BRY5266NP</td>
+<td>Grounded plug</td>
+<td style="text-align: right;">1 each</td>
+<td style="text-align: right;">$13.50</td>
+</tr>
+<tr>
+<td>SJEOOW-14-3BK-1</td>
+<td>Power cord</td>
+<td style="text-align: right;">20 ft</td>
+<td style="text-align: right;">$23.40</td>
+</tr>
+<tr>
+<td>V30AE000052</td>
+<td>Wire ferrules</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$13.00</td>
+</tr>
+<tr>
+<td>221-415/K006-0000</td>
+<td>Lever connectors</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$9.00</td>
+</tr>
+<tr>
+<td>Q8170-1</td>
+<td>Station &amp; valve cable</td>
+<td style="text-align: right;">30 ft</td>
+<td style="text-align: right;">$11.10</td>
+</tr>
+<tr>
+<td>BSSPX-11-W</td>
+<td>Signal glands</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$4.50</td>
+</tr>
+<tr>
+<td>BSSPX-14-W</td>
+<td>Power glands</td>
+<td style="text-align: right;">1 pack</td>
+<td style="text-align: right;">$6.25</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sheet-d-outstanding-checks">Sheet D · Outstanding checks</h2>
+<ul>
+<li>Verify the cup fit, the supplied fittings, the gauges and the pilot valve lead against the actual hardware.</li>
+<li>Identify the compressor hose coupling and document delivered airflow. Confirm the power cord and any missing parts on receipt.</li>
+<li>Check the tracker mount, reference points, tip offset and wall registration before comparing predicted and observed marks.</li>
+<li>Keep verified electrical protection, pressure protection and enclosure review as separate engineering sign-offs.</li>
+</ul>
+<p>This is a planning and inventory record. The prototype has no published commissioning procedure or validated operating limits.</p>
+<p><a href="specs.html">Compare simulated configurations</a> · <a href="automations.html">See the hardware-free test</a></p>
+<div class="source"><a href="https://github.com/nathanabrewer/wand-studio/blob/main/guide/build.md">Read on GitHub ↗</a><a href="specs.html">Specifications →</a></div>
+</article>
+</main>
+<footer><div class="wrap"><a class="brand" href="./"><img width="29" height="29" src="assets/mark.svg" alt="">Wand Studio</a><p>Research prototype. Paint and wall times are simulated.</p><a href="https://github.com/nathanabrewer/wand-studio">Public notebook ↗</a></div></footer>
+</body>
+</html>
