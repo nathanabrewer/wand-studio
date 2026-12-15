@@ -1,0 +1,1 @@
+date,run_id,nozzle_id,paint,surface,air_setting,flow_setting,speed_cm_per_s,gap_cm,central_width_mm,fringe_width_mm,flow_ml_per_min,on_delay_ms,off_delay_ms,repeatable_pulse_hz,notes

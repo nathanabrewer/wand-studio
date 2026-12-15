@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software · Wand Studio</title>
+<meta name="description" content="Three apps share the work of finding a surface, fitting artwork to it and rehearsing a paint pass. Wand Space can run the entire virtual session on Vision Pro. A nearby Mac can take over the paint calculation.">
+<meta name="theme-color" content="#fafbf8">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/studio.css">
+<script defer src="assets/studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="./"><img width="37" height="37" src="assets/mark.svg" alt="">Wand Studio</a>
+<nav aria-label="Guide">
+<a href="build.html">Build sheets</a><a href="specs.html">Specs</a><a aria-current="page" href="software.html">Software</a><a href="automations.html">Automations</a><a href="ideas.html">Ideas</a>
+</nav>
+<a class="git" href="https://github.com/nathanabrewer/wand-studio"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.04 1.76 2.7 1.25 3.36.96.11-.75.41-1.25.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.11-.29-.51-1.46.12-3.04 0 0 .97-.31 3.17 1.18a11.3 11.3 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04a4.47 4.47 0 0 1 1.19 3.09c0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main" class="wrap manual">
+<aside><b>On this page</b><a href="#wand-space-vision-pro">Wand Space · Vision Pro</a><a href="#wand-studio-mac">Wand Studio · Mac</a><a href="#wand-capture-iphone">Wand Capture · iPhone</a><a href="#what-runs-on-the-hardware">What runs on the hardware?</a><button type="button" class="btn" id="print">Print / Save PDF</button></aside>
+<article>
+<h1 id="software">Software</h1>
+<p>Three apps share the work of finding a surface, fitting artwork to it and rehearsing a paint pass. Wand Space can run the entire virtual session on Vision Pro. A nearby Mac can take over the paint calculation.</p>
+<h2 id="wand-space-vision-pro">Wand Space · Vision Pro</h2>
+<ol>
+<li><strong>Find a wall.</strong> Select a detected vertical surface or open a floating practice wall. For a custom rehearsal, set the wall width and height before placing the image.</li>
+<li><strong>Place the artwork.</strong> Use Photos, Files or the mountain sample. Drag to position the image, adjust its scale and choose a single color or a palette.</li>
+<li><strong>Choose a tool.</strong> Try a freehand wand first. Switch to four wheels to remove variation in distance and tilt. Two strings plans an automatic pass.</li>
+<li><strong>Save and hide.</strong> Hide the stencil and move a relaxed hand across the wall. The virtual wand follows the hand, checks the gap and paints matching areas. The preview shows the nozzle width and distance band.</li>
+<li><strong>Inspect the result.</strong> Show the stencil to reveal missed details. Clear the virtual coat to repeat the pass. The separate guided demo explains the workflow with narration.</li>
+</ol>
+<p><img loading="lazy" alt="Six individually assigned nozzle positions on the Vision Pro color setup screen" src="assets/color-heads.jpg" /></p>
+<p><strong>A first color exercise.</strong> Choose six tips and repeat red, green and blue twice. Each image pixel is mapped to a loaded paint. Near-white areas stay bare. Each nozzle visits its own target color, so the planner may need additional passes. In the 1.2 × 0.8 m mountain study, the first simulated color pass took 3 min 19 s and filled 96.0% of the target.</p>
+<p><img loading="lazy" alt="Completed six-tip RGB mountain study in Wand Space" src="assets/color-sweep.jpg" /></p>
+<h2 id="wand-studio-mac">Wand Studio · Mac</h2>
+<p>Import a building model in OBJ format and choose the face to paint. Place the artwork and check the projected wand with a mouse or Vive tracker. Three matching wall points register the tracker frame. A known offset locates the nozzle relative to the tracker. Check the center and each corner before trusting the overlay.</p>
+<p>For <strong>Mac Assist</strong>, start sharing in Wand Studio and select the paired Mac from the headset. The Mac receives a raster stencil and settings, then processes virtual tip motion or sweep steps. It returns paint changes and updated simulation state. Hand tracking and rendering stay on Vision Pro.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vision Pro</td>
+<td>The headset calculates the virtual paint</td>
+</tr>
+<tr>
+<td>Mac ready</td>
+<td>Connected and waiting for work</td>
+</tr>
+<tr>
+<td>Syncing Mac</td>
+<td>Preparing a new layout or pass</td>
+</tr>
+<tr>
+<td>Mac live</td>
+<td>A returned simulation update was applied within the last 550 ms</td>
+</tr>
+<tr>
+<td>Local · link lost</td>
+<td>The headset has taken over the live session</td>
+</tr>
+</tbody>
+</table></div>
+<p>The live readout separates the age of the applied pose, the solver’s work and the wait for an updated paint texture. A low solve time can coexist with a late visible mark.</p>
+<h2 id="wand-capture-iphone">Wand Capture · iPhone</h2>
+<p>Use the phone to measure a rectangular patch on a detected wall. Mark the lower left, lower right and upper left corners, in that order. The Mac can receive the dimensions and return a placement preview. The same dimensions can be shared from the headset. Register the tracker independently because dimensions alone do not locate a surface in tracker coordinates.</p>
+<h2 id="what-runs-on-the-hardware">What runs on the hardware?</h2>
+<p>The current controller exercises time communication over USB serial or Wi-Fi UDP. The phone and headset share measurements, artwork previews or virtual paint requests. The firmware’s physical outputs remain disabled by default. The virtual wand switch controls the simulation.</p>
+<p>The applications are private development builds. Screenshots show simulator sessions from several iterations, so an older control layout can appear in a recording.</p>
+<p><a href="automations.html">Run through the automated tests</a> · <a href="specs.html">Read the specifications</a></p>
+<div class="source"><a href="https://github.com/nathanabrewer/wand-studio/blob/main/guide/software.md">Read on GitHub ↗</a><a href="automations.html">Automations →</a></div>
+</article>
+</main>
+<footer><div class="wrap"><a class="brand" href="./"><img width="29" height="29" src="assets/mark.svg" alt="">Wand Studio</a><p>Research prototype. Paint and wall times are simulated.</p><a href="https://github.com/nathanabrewer/wand-studio">Public notebook ↗</a></div></footer>
+</body>
+</html>
